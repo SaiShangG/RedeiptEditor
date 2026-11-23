@@ -1,6 +1,22 @@
 Name: Translations
 Type: TranslationsCategoryFolder
 Children:
+- Name: ReportEditorDimensionsDictionary
+  Type: LocalizationDictionary
+  DataType: String
+  ValueRank: OneOrMoreDimensions
+  ArrayDimensions: [0,0]
+  Value: 
+   {
+    "Type": 12,
+    "Dimensions": [4,3],
+    "Body": [
+     "","en-US","zh-CN",
+     "ReportComponentWidth","Width (mm)","宽度 (mm)",
+     "ReportComponentHeight","Height (mm)","高度 (mm)",
+     "ReportDataSource","Data Source","数据源"
+    ]
+   }
 - Name: LocalizationDictionary1
   Type: LocalizationDictionary
   DataType: String
@@ -52,5 +68,19 @@ Children:
      "Success","Success",
      "QNavigation","QNavigation",
      "Default","Default"
+    ]
+   }
+- Name: FlowPathReportDictionary
+  Type: LocalizationDictionary
+  DataType: String
+  ValueRank: OneOrMoreDimensions
+  ArrayDimensions: [0,0]
+  Value: 
+   {
+    "Type": 12,
+    "Dimensions": [2,3],
+    "Body": [
+     "","en-US","zh-CN",
+     "FlowPathReportHeader","Flow Path","流路"
     ]
    }

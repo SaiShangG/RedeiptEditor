@@ -107,15 +107,15 @@ Project:
    Module: FTOptix.Report.Net
    Version: 2.5
  Statistics:
-  TotalNodeCount: 20485
-  Objects: 3529
-  ObjectTypes: 88
-  Variables: 16748
+  TotalNodeCount: 22873
+  Objects: 3778
+  ObjectTypes: 94
+  Variables: 18861
   VariableTypes: 11
   DataTypes: 22
-  Methods: 87
-  References: 253
+  Methods: 107
+  References: 288
   ReferenceTypes: 0
-  Files: 65
+  Files: 67
  Nodes:
  - File: Nodes/RedeiptEditor.yaml

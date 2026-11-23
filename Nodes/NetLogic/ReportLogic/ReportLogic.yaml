@@ -1,0 +1,53 @@
+Name: ReportLogic
+Type: FolderType
+Children:
+- Name: ReportP0Logic
+  Type: NetLogic
+  Children:
+  - Class: Method
+    Name: RunP0
+  - Name: RunOnStart
+    Type: BaseDataVariableType
+    DataType: Boolean
+  - Name: Status
+    Type: BaseDataVariableType
+    DataType: String
+  - Name: Details
+    Type: BaseDataVariableType
+    DataType: String
+  - Name: LastOutput
+    Type: BaseDataVariableType
+    DataType: ResourceUri
+- Name: ReportGenerationLogic
+  Type: NetLogic
+  Children:
+  - Name: Templates
+    Type: NodePointer
+    DataType: NodeId
+    Value: "/Objects/RedeiptEditor/Reports/ReportTemplates"
+  - Name: ModelRoot
+    Type: NodePointer
+    DataType: NodeId
+    Value: "/Objects/RedeiptEditor/Model/ReportBuilder/ReportBuilder"
+  - Name: Store
+    Type: NodePointer
+    DataType: NodeId
+    Value: "/Objects/RedeiptEditor/DataStores/BatchRecipeEditorAuditDB"
+  - Name: StyleSheet
+    Type: NodePointer
+    DataType: NodeId
+    Value: "/Objects/RedeiptEditor/Reports/ReportBuilderStyle"
+    Children:
+    - Name: Kind
+      Type: PropertyType
+      DataType: NodeId
+      Value: "/Types/ObjectTypes/BaseObjectType/StyleSheet/ReportStyleSheet"
+  - Name: Status
+    Type: BaseDataVariableType
+    DataType: String
+  - Name: DataSources
+    Type: BaseDataVariableType
+    DataType: NodeId
+    ValueRank: OneDimension
+    ArrayDimensions: [3]
+    Value: ["/Objects/RedeiptEditor/DataStores/BatchRecipeEditorAuditDB","/Objects/RedeiptEditor/DataStores/PhaseAuditDB","/Objects/RedeiptEditor/DataStores/PhaseParametersDB"]

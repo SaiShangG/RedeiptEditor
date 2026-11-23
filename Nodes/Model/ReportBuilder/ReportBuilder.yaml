@@ -1,0 +1,19 @@
+Name: ReportBuilder
+Type: FolderType
+Children:
+- Name: ReportBuilder
+  Id: g=071d4a3315a64689a6da3aa874a2a6c5
+  Type: BaseObjectType
+  Children:
+  - Name: Pressure
+    Type: BaseDataVariableType
+    DataType: Int32
+    Value: 32
+  - Name: Temp
+    Type: BaseDataVariableType
+    DataType: Int32
+    Value: 56
+- Name: Variable1
+  Type: BaseDataVariableType
+  DataType: String
+  Value: "0"

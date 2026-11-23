@@ -14829,7 +14829,6 @@ Children:
           Type: BaseVariableType
           DataType: Size
           ModellingRule: Optional
-          Value: -500.0
     - Name: HorizontalAlignment
       Type: BaseVariableType
       DataType: HorizontalAlignment
@@ -14849,12 +14848,12 @@ Children:
     Type: BaseVariableType
     DataType: Size
     ModellingRule: Optional
-    Value: 300.0
+    Value: 1280.0
   - Name: Height
     Type: BaseVariableType
     DataType: Size
     ModellingRule: Optional
-    Value: 300.0
+    Value: 900.0
   - Name: HorizontalAlignment
     Type: BaseVariableType
     DataType: HorizontalAlignment
@@ -14865,164 +14864,4485 @@ Children:
     DataType: VerticalAlignment
     ModellingRule: Optional
     Value: 3
-  - Name: ContentContainer
-    Type: RowLayout
+  - Name: ReportEditor
+    Type: Panel
     Children:
     - Name: Width
-      Type: BaseVariableType
+      Type: BaseDataVariableType
       DataType: Size
-      ModellingRule: Optional
-      Value: 50.0
+      Value: 1280.0
     - Name: Height
-      Type: BaseVariableType
+      Type: BaseDataVariableType
       DataType: Size
-      ModellingRule: Optional
-      Value: -50.0
-    - Name: LeftMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-    - Name: TopMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-    - Name: HorizontalAlignment
-      Type: BaseVariableType
-      DataType: HorizontalAlignment
-      ModellingRule: Optional
-      Value: 3
-    - Name: VerticalAlignment
-      Type: BaseVariableType
-      DataType: VerticalAlignment
-      ModellingRule: Optional
-      Value: 3
-    - Name: Button1
-      Type: Button
+      Value: 900.0
+    - Name: Workspace
+      Type: RowLayout
       Children:
-      - Name: Text
+      - Name: Width
         Type: BaseDataVariableType
-        DataType: LocalizedText
-        ModellingRule: Optional
-        Value: {"LocaleId":"en-US","Text":"Button1"}
-      - Name: MouseClickEventHandler1
-        Type: EventHandler
+        DataType: Size
+        Value: 1256.0
+      - Name: Height
+        Type: BaseDataVariableType
+        DataType: Size
+        Value: 876.0
+      - Name: Configuration
+        Type: Panel
         Children:
-        - Name: ListenEventType
-          Type: PropertyType
-          DataType: NodeId
-          Value: "/Types/EventTypes/BaseEventType/MouseEvent/MouseClickEvent"
-        - Name: MethodsToCall
-          Type: BaseObjectType
+        - Name: HorizontalAlignment
+          Type: BaseDataVariableType
+          DataType: HorizontalAlignment
+        - Name: Background
+          Type: Rectangle
           Children:
-          - Name: MethodContainer1
-            Type: BaseObjectType
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 250.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 876.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 3
+          - Name: FillColor
+            Type: BaseDataVariableType
+            DataType: Color
+            Value: "#ffffff"
+          - Name: BorderThickness
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 1.0
+          - Name: HitTestVisible
+            Type: BaseDataVariableType
+            DataType: Boolean
+        - Name: Width
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 250.0
+        - Name: Height
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 876.0
+        - Name: ConfigurationTitle
+          Type: Label
+          Children:
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 240.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 32.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":"报表配置"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+        - Name: ReportNameRow
+          Type: RowLayout
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 240.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 38.0
+          - Name: Caption
+            Type: Label
             Children:
-            - Name: ns=2;ObjectPointer
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 88.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 32.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"名称"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+          - Name: ReportName
+            Type: TextBox
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 144.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 32.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"New report"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+          - Name: HorizontalGap
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 4.0
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 41.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+        - Name: SavedReportsRow
+          Type: RowLayout
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 240.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 38.0
+          - Name: Caption
+            Type: Label
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 88.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 32.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"报表列表"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+          - Name: SavedReports
+            Type: ComboBox
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 144.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 32.0
+            - Class: Reference
+              Target: ns=3;i=480
+              Direction: Forward
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+            - Name: Model
               Type: NodePointer
               DataType: NodeId
-              Value: "/Objects/RedeiptEditor/Reports/BatchReport"
+              Children:
+              - Name: ItemKind
+                Type: PropertyType
+                DataType: NodeId
+              - Name: Kind
+                Type: PropertyType
+                DataType: NodeId
+            - Name: SelectedValue
+              Type: BaseDataVariableType
+              DataType: BaseDataType
+            - Name: SelectedItem
+              Type: NodePointer
+              DataType: NodeId
               Children:
               - Name: Kind
                 Type: PropertyType
                 DataType: NodeId
-                Value: "/Types/ObjectTypes/BaseObjectType"
-            - Name: ns=2;Method
+            - Name: UISelectedItem
               Type: BaseDataVariableType
-              DataType: String
-              Value: "GeneratePdf"
-            - Name: InputArguments
-              Type: BaseObjectType
+              DataType: NodeId
+              AccessLevel: Read
+            - Name: UISelectedValue
+              Type: BaseDataVariableType
+              DataType: BaseDataType
+              AccessLevel: Read
+            - Name: Item
+              Type: Alias
+              DataType: NodeId
               Children:
-              - Name: OutputPath
-                Type: BaseDataVariableType
-                DataType: ResourceUri
-                Description: {"NamespaceIndex":27,"TextId":"GeneratePdfOutputPathDescription"}
-                Value: "ns=7;%APPLICATIONDIR%/Report/Test.pdf"
-              - Name: LocaleId
-                Type: BaseDataVariableType
-                DataType: LocaleId
-                Description: {"NamespaceIndex":27,"TextId":"GeneratePdfLocaleIdDescription"}
-            - Name: OutputArguments
-              Type: BaseObjectType
+              - Name: Kind
+                Type: PropertyType
+                DataType: NodeId
+            - Name: DisplayValuePath
+              Type: BaseDataVariableType
+              DataType: LocalizedText
               Children:
-              - Name: OperationId
-                Type: BaseDataVariableType
-                DataType: Guid
-                Description: {"NamespaceIndex":27,"TextId":"GeneratePdfOperationIdDescription"}
-        - Name: EventArguments
-          Type: MouseClickEvent
+              - Name: DynamicLink
+                Type: DynamicLink
+                DataType: NodePath
+                Value: "{Item}/Label"
+            - Name: SelectedValuePath
+              Type: BaseDataVariableType
+              DataType: BaseDataType
+              Children:
+              - Name: DynamicLink
+                Type: DynamicLink
+                DataType: NodePath
+                Value: "{Item}/Key"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+          - Name: HorizontalGap
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 4.0
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 83.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+        - Name: ReportActions
+          Type: RowLayout
           Children:
-          - Name: EventId
-            Type: PropertyType
-            DataType: ByteString
-          - Name: EventType
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceNode
-            Type: PropertyType
-            DataType: NodeId
-          - Name: SourceName
-            Type: PropertyType
-            DataType: String
-          - Name: Time
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: ReceiveTime
-            Type: PropertyType
-            DataType: UtcTime
-          - Name: Message
-            Type: PropertyType
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 240.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 40.0
+          - Name: New
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 44.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 36.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"新建"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: Open
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 44.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 36.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"打开"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: Save
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 44.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 36.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"保存"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: SaveAs
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 44.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 36.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"另存"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: Delete
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 44.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 36.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"删除"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 129.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: HorizontalGap
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 4.0
+        - Name: ComponentsScroll
+          Type: ScrollView
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 240.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 632.0
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 3
+          - Class: Reference
+            Target: ns=3;i=1394
+            Direction: Forward
+          - Name: ContentWidth
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ContentHeight
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ViewWidth
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ViewHeight
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ContentX
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: ContentY
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: ScrollAxesEnabled
+            Type: BaseDataVariableType
+            DataType: ScrollAxesEnabledEnum
+            Value: 2
+          - Name: Components
+            Type: ColumnLayout
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 232.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 244.0
+            - Name: HeaderGroup
+              Type: ColumnLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 232.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 76.0
+              - Name: HeaderHeading
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"页眉"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 14.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: HeaderSelector
+                Type: RowLayout
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 38.0
+                - Name: HeaderTemplate
+                  Type: ComboBox
+                  Children:
+                  - Name: Width
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 192.0
+                  - Name: Height
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Class: Reference
+                    Target: ns=3;i=480
+                    Direction: Forward
+                  - Name: Text
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                  - Name: Model
+                    Type: NodePointer
+                    DataType: NodeId
+                    Children:
+                    - Name: ItemKind
+                      Type: PropertyType
+                      DataType: NodeId
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: SelectedValue
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                  - Name: SelectedItem
+                    Type: NodePointer
+                    DataType: NodeId
+                    Children:
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: UISelectedItem
+                    Type: BaseDataVariableType
+                    DataType: NodeId
+                    AccessLevel: Read
+                  - Name: UISelectedValue
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                    AccessLevel: Read
+                  - Name: Item
+                    Type: Alias
+                    DataType: NodeId
+                    Children:
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: DisplayValuePath
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                    Children:
+                    - Name: DynamicLink
+                      Type: DynamicLink
+                      DataType: NodePath
+                      Value: "{Item}/Label"
+                  - Name: SelectedValuePath
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                    Children:
+                    - Name: DynamicLink
+                      Type: DynamicLink
+                      DataType: NodePath
+                      Value: "{Item}/Key"
+                  - Name: FontFamily
+                    Type: BaseDataVariableType
+                    DataType: Font
+                    Value: "Microsoft YaHei UI"
+                - Name: AddHeader
+                  Type: Button
+                  Children:
+                  - Name: Width
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Name: Height
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Name: Text
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                    Value: {"LocaleId":"en-US","Text":"+"}
+                  - Name: FontFamily
+                    Type: BaseDataVariableType
+                    DataType: Font
+                    Value: "Microsoft YaHei UI"
+                  - Name: FontSize
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 12.0
+                  - Name: BackgroundColor
+                    Type: BaseDataVariableType
+                    DataType: Color
+                    Value: "#d6def2"
+                  - Name: TextColor
+                    Type: BaseDataVariableType
+                    DataType: Color
+                    Value: "#26354a"
+                - Name: HorizontalGap
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 4.0
+              - Name: InstanceRows
+                Type: ColumnLayout
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                - Name: VerticalGap
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 2.0
+            - Name: SectionsGroup
+              Type: ColumnLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 232.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 76.0
+              - Name: SectionsHeading
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"正文"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 14.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: SectionsSelector
+                Type: RowLayout
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 38.0
+                - Name: SectionsTemplate
+                  Type: ComboBox
+                  Children:
+                  - Name: Width
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 192.0
+                  - Name: Height
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Class: Reference
+                    Target: ns=3;i=480
+                    Direction: Forward
+                  - Name: Text
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                  - Name: Model
+                    Type: NodePointer
+                    DataType: NodeId
+                    Children:
+                    - Name: ItemKind
+                      Type: PropertyType
+                      DataType: NodeId
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: SelectedValue
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                  - Name: SelectedItem
+                    Type: NodePointer
+                    DataType: NodeId
+                    Children:
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: UISelectedItem
+                    Type: BaseDataVariableType
+                    DataType: NodeId
+                    AccessLevel: Read
+                  - Name: UISelectedValue
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                    AccessLevel: Read
+                  - Name: Item
+                    Type: Alias
+                    DataType: NodeId
+                    Children:
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: DisplayValuePath
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                    Children:
+                    - Name: DynamicLink
+                      Type: DynamicLink
+                      DataType: NodePath
+                      Value: "{Item}/Label"
+                  - Name: SelectedValuePath
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                    Children:
+                    - Name: DynamicLink
+                      Type: DynamicLink
+                      DataType: NodePath
+                      Value: "{Item}/Key"
+                  - Name: FontFamily
+                    Type: BaseDataVariableType
+                    DataType: Font
+                    Value: "Microsoft YaHei UI"
+                - Name: AddSections
+                  Type: Button
+                  Children:
+                  - Name: Width
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Name: Height
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Name: Text
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                    Value: {"LocaleId":"en-US","Text":"+"}
+                  - Name: FontFamily
+                    Type: BaseDataVariableType
+                    DataType: Font
+                    Value: "Microsoft YaHei UI"
+                  - Name: FontSize
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 12.0
+                  - Name: BackgroundColor
+                    Type: BaseDataVariableType
+                    DataType: Color
+                    Value: "#d6def2"
+                  - Name: TextColor
+                    Type: BaseDataVariableType
+                    DataType: Color
+                    Value: "#26354a"
+                - Name: HorizontalGap
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 4.0
+              - Name: InstanceRows
+                Type: ColumnLayout
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                - Name: VerticalGap
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 2.0
+            - Name: FooterGroup
+              Type: ColumnLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 232.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 76.0
+              - Name: FooterHeading
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"页脚"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 14.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: FooterSelector
+                Type: RowLayout
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 38.0
+                - Name: FooterTemplate
+                  Type: ComboBox
+                  Children:
+                  - Name: Width
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 192.0
+                  - Name: Height
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Class: Reference
+                    Target: ns=3;i=480
+                    Direction: Forward
+                  - Name: Text
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                  - Name: Model
+                    Type: NodePointer
+                    DataType: NodeId
+                    Children:
+                    - Name: ItemKind
+                      Type: PropertyType
+                      DataType: NodeId
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: SelectedValue
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                  - Name: SelectedItem
+                    Type: NodePointer
+                    DataType: NodeId
+                    Children:
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: UISelectedItem
+                    Type: BaseDataVariableType
+                    DataType: NodeId
+                    AccessLevel: Read
+                  - Name: UISelectedValue
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                    AccessLevel: Read
+                  - Name: Item
+                    Type: Alias
+                    DataType: NodeId
+                    Children:
+                    - Name: Kind
+                      Type: PropertyType
+                      DataType: NodeId
+                  - Name: DisplayValuePath
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                    Children:
+                    - Name: DynamicLink
+                      Type: DynamicLink
+                      DataType: NodePath
+                      Value: "{Item}/Label"
+                  - Name: SelectedValuePath
+                    Type: BaseDataVariableType
+                    DataType: BaseDataType
+                    Children:
+                    - Name: DynamicLink
+                      Type: DynamicLink
+                      DataType: NodePath
+                      Value: "{Item}/Key"
+                  - Name: FontFamily
+                    Type: BaseDataVariableType
+                    DataType: Font
+                    Value: "Microsoft YaHei UI"
+                - Name: AddFooter
+                  Type: Button
+                  Children:
+                  - Name: Width
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Name: Height
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 32.0
+                  - Name: Text
+                    Type: BaseDataVariableType
+                    DataType: LocalizedText
+                    Value: {"LocaleId":"en-US","Text":"+"}
+                  - Name: FontFamily
+                    Type: BaseDataVariableType
+                    DataType: Font
+                    Value: "Microsoft YaHei UI"
+                  - Name: FontSize
+                    Type: BaseDataVariableType
+                    DataType: Size
+                    Value: 12.0
+                  - Name: BackgroundColor
+                    Type: BaseDataVariableType
+                    DataType: Color
+                    Value: "#d6def2"
+                  - Name: TextColor
+                    Type: BaseDataVariableType
+                    DataType: Color
+                    Value: "#26354a"
+                - Name: HorizontalGap
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 4.0
+              - Name: InstanceRows
+                Type: ColumnLayout
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 232.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                - Name: VerticalGap
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 2.0
+            - Name: VerticalGap
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 8.0
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 181.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: BottomMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 69.0
+        - Name: GenerationActions
+          Type: RowLayout
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 240.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 48.0
+          - Name: Generate
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 240.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 44.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"生成 PDF"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: BottomMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 1
+        - Name: VerticalAlignment
+          Type: BaseDataVariableType
+          DataType: VerticalAlignment
+          Value: 3
+      - Name: Preview
+        Type: Panel
+        Children:
+        - Name: HorizontalAlignment
+          Type: BaseDataVariableType
+          DataType: HorizontalAlignment
+          Value: 3
+        - Name: Background
+          Type: Rectangle
+          Children:
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 710.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 876.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 3
+          - Name: FillColor
+            Type: BaseDataVariableType
+            DataType: Color
+            Value: "#ffffff"
+          - Name: BorderThickness
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 1.0
+          - Name: HitTestVisible
+            Type: BaseDataVariableType
+            DataType: Boolean
+        - Name: Width
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 710.0
+        - Name: Height
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 876.0
+        - Name: PreviewTitle
+          Type: Label
+          Children:
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 700.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 32.0
+          - Name: Text
+            Type: BaseDataVariableType
             DataType: LocalizedText
-          - Name: Severity
-            Type: PropertyType
-            DataType: UInt16
-      - Name: Width
-        Type: BaseVariableType
-        DataType: Size
-        ModellingRule: Optional
-        Value: 240.0
-    - Name: PDFViewer1
-      Type: PdfViewer
-      Children:
-      - Name: Path
+            Value: {"LocaleId":"en-US","Text":"报表预览"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+        - Name: PdfInfo
+          Type: Label
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 700.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 56.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":"尚未生成 PDF"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 41.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+        - Name: EmptyState
+          Type: Label
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 700.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 90.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":"添加并配置组件后，点击左下“生成 PDF”。"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 133.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+        - Name: GeneratedPdf
+          Type: PdfViewer
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 700.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 676.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 3
+          - Name: Path
+            Type: BaseDataVariableType
+            DataType: ResourceUri
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 105.0
+          - Name: Visible
+            Type: BaseDataVariableType
+            DataType: Boolean
+          - Name: CurrentPage
+            Type: BaseDataVariableType
+            DataType: Int32
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: BottomMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 105.0
+        - Name: Status
+          Type: Label
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 700.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 80.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":"等待报表服务就绪。"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: BottomMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 1
+        - Name: VerticalAlignment
+          Type: BaseDataVariableType
+          DataType: VerticalAlignment
+          Value: 3
+      - Name: Inspector
+        Type: Panel
+        Children:
+        - Name: HorizontalAlignment
+          Type: BaseDataVariableType
+          DataType: HorizontalAlignment
+        - Name: Background
+          Type: Rectangle
+          Children:
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 280.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 876.0
+          - Name: HorizontalAlignment
+            Type: BaseDataVariableType
+            DataType: HorizontalAlignment
+            Value: 3
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 3
+          - Name: FillColor
+            Type: BaseDataVariableType
+            DataType: Color
+            Value: "#ffffff"
+          - Name: BorderThickness
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 1.0
+          - Name: HitTestVisible
+            Type: BaseDataVariableType
+            DataType: Boolean
+        - Name: Width
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 280.0
+        - Name: Height
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 876.0
+        - Name: InspectorTitle
+          Type: Label
+          Children:
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 270.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 32.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":"组件设置"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+        - Name: SelectedComponent
+          Type: Label
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 270.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 48.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":"请选择左侧的组件实例。"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 41.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+        - Name: Selectors
+          Type: ColumnLayout
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 270.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 80.0
+          - Name: FieldRow
+            Type: RowLayout
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 262.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 38.0
+            - Name: Caption
+              Type: Label
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 88.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 32.0
+              - Name: Text
+                Type: BaseDataVariableType
+                DataType: LocalizedText
+                Value: {"LocaleId":"en-US","Text":"Label 路径"}
+              - Name: FontFamily
+                Type: BaseDataVariableType
+                DataType: Font
+                Value: "Microsoft YaHei UI"
+              - Name: FontSize
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 12.0
+              - Name: WordWrap
+                Type: BaseDataVariableType
+                DataType: Boolean
+                Value: true
+            - Name: Field
+              Type: ComboBox
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 166.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 32.0
+              - Class: Reference
+                Target: ns=3;i=480
+                Direction: Forward
+              - Name: Text
+                Type: BaseDataVariableType
+                DataType: LocalizedText
+              - Name: Model
+                Type: NodePointer
+                DataType: NodeId
+                Children:
+                - Name: ItemKind
+                  Type: PropertyType
+                  DataType: NodeId
+                - Name: Kind
+                  Type: PropertyType
+                  DataType: NodeId
+              - Name: SelectedValue
+                Type: BaseDataVariableType
+                DataType: BaseDataType
+              - Name: SelectedItem
+                Type: NodePointer
+                DataType: NodeId
+                Children:
+                - Name: Kind
+                  Type: PropertyType
+                  DataType: NodeId
+              - Name: UISelectedItem
+                Type: BaseDataVariableType
+                DataType: NodeId
+                AccessLevel: Read
+              - Name: UISelectedValue
+                Type: BaseDataVariableType
+                DataType: BaseDataType
+                AccessLevel: Read
+              - Name: Item
+                Type: Alias
+                DataType: NodeId
+                Children:
+                - Name: Kind
+                  Type: PropertyType
+                  DataType: NodeId
+              - Name: DisplayValuePath
+                Type: BaseDataVariableType
+                DataType: LocalizedText
+                Children:
+                - Name: DynamicLink
+                  Type: DynamicLink
+                  DataType: NodePath
+                  Value: "{Item}/Label"
+              - Name: SelectedValuePath
+                Type: BaseDataVariableType
+                DataType: BaseDataType
+                Children:
+                - Name: DynamicLink
+                  Type: DynamicLink
+                  DataType: NodePath
+                  Value: "{Item}/Key"
+              - Name: FontFamily
+                Type: BaseDataVariableType
+                DataType: Font
+                Value: "Microsoft YaHei UI"
+            - Name: HorizontalGap
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 4.0
+          - Name: ColumnRow
+            Type: RowLayout
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 262.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 38.0
+            - Name: Caption
+              Type: Label
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 88.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 32.0
+              - Name: Text
+                Type: BaseDataVariableType
+                DataType: LocalizedText
+                Value: {"LocaleId":"en-US","Text":"已配置列"}
+              - Name: FontFamily
+                Type: BaseDataVariableType
+                DataType: Font
+                Value: "Microsoft YaHei UI"
+              - Name: FontSize
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 12.0
+              - Name: WordWrap
+                Type: BaseDataVariableType
+                DataType: Boolean
+                Value: true
+            - Name: Column
+              Type: ComboBox
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 166.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 32.0
+              - Class: Reference
+                Target: ns=3;i=480
+                Direction: Forward
+              - Name: Text
+                Type: BaseDataVariableType
+                DataType: LocalizedText
+              - Name: Model
+                Type: NodePointer
+                DataType: NodeId
+                Children:
+                - Name: ItemKind
+                  Type: PropertyType
+                  DataType: NodeId
+                - Name: Kind
+                  Type: PropertyType
+                  DataType: NodeId
+              - Name: SelectedValue
+                Type: BaseDataVariableType
+                DataType: BaseDataType
+              - Name: SelectedItem
+                Type: NodePointer
+                DataType: NodeId
+                Children:
+                - Name: Kind
+                  Type: PropertyType
+                  DataType: NodeId
+              - Name: UISelectedItem
+                Type: BaseDataVariableType
+                DataType: NodeId
+                AccessLevel: Read
+              - Name: UISelectedValue
+                Type: BaseDataVariableType
+                DataType: BaseDataType
+                AccessLevel: Read
+              - Name: Item
+                Type: Alias
+                DataType: NodeId
+                Children:
+                - Name: Kind
+                  Type: PropertyType
+                  DataType: NodeId
+              - Name: DisplayValuePath
+                Type: BaseDataVariableType
+                DataType: LocalizedText
+                Children:
+                - Name: DynamicLink
+                  Type: DynamicLink
+                  DataType: NodePath
+                  Value: "{Item}/Label"
+              - Name: SelectedValuePath
+                Type: BaseDataVariableType
+                DataType: BaseDataType
+                Children:
+                - Name: DynamicLink
+                  Type: DynamicLink
+                  DataType: NodePath
+                  Value: "{Item}/Key"
+              - Name: FontFamily
+                Type: BaseDataVariableType
+                DataType: Font
+                Value: "Microsoft YaHei UI"
+            - Name: HorizontalGap
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 4.0
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 95.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+        - Name: InspectorTabs
+          Type: RowLayout
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 270.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 38.0
+          - Name: PropertyTab
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 133.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 36.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"组件属性"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: BindingTab
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 133.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 36.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"数据绑定"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 181.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: HorizontalGap
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 4.0
+        - Name: PropertiesScroll
+          Type: ScrollView
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 270.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 602.0
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 3
+          - Class: Reference
+            Target: ns=3;i=1394
+            Direction: Forward
+          - Name: ContentWidth
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ContentHeight
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ViewWidth
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ViewHeight
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ContentX
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: ContentY
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: ScrollAxesEnabled
+            Type: BaseDataVariableType
+            DataType: ScrollAxesEnabledEnum
+            Value: 2
+          - Name: Properties
+            Type: ColumnLayout
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 262.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 536.0
+            - Name: ComponentWidthRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"NamespaceIndex":7,"TextId":"ReportComponentWidth"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ComponentWidth
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ComponentHeightRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"NamespaceIndex":7,"TextId":"ReportComponentHeight"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ComponentHeight
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: FieldTextRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"显示文本"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: FieldText
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: FieldFontRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"字号（空=模板）"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: FieldFont
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: FieldFormatRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"值格式"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: FieldFormat
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: FieldUnitRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"单位"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: FieldUnit
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: FieldPreviewRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"输出预览"}
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+              - Name: FieldPreview
+                Type: Label
+                Children:
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"请先添加组件并选择字段。"}
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ColumnTitleRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"报表列标题"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ColumnTitle
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ColumnFormatRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"列格式"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ColumnFormat
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ColumnUnitRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"列单位"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ColumnUnit
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ColumnWidthRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"列宽 mm"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ColumnWidth
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"40"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ColumnVisibleRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"在 PDF 显示此列"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ColumnVisible
+                Type: CheckBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Checked
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ColumnActions
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: ColumnUp
+                Type: Button
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 78.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 36.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"上移"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: BackgroundColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#d6def2"
+                - Name: TextColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#26354a"
+              - Name: ColumnDown
+                Type: Button
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 78.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 36.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"下移"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: BackgroundColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#d6def2"
+                - Name: TextColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#26354a"
+              - Name: RemoveColumn
+                Type: Button
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 98.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 36.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"移除列"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: BackgroundColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#d6def2"
+                - Name: TextColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#26354a"
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 227.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: BottomMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 57.0
+        - Name: BindingsScroll
+          Type: ScrollView
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 270.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 602.0
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 3
+          - Class: Reference
+            Target: ns=3;i=1394
+            Direction: Forward
+          - Name: ContentWidth
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ContentHeight
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ViewWidth
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ViewHeight
+            Type: BaseDataVariableType
+            DataType: Size
+            AccessLevel: Read
+          - Name: ContentX
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: ContentY
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: ScrollAxesEnabled
+            Type: BaseDataVariableType
+            DataType: ScrollAxesEnabledEnum
+            Value: 2
+          - Name: Bindings
+            Type: ColumnLayout
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 262.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 548.0
+            - Name: ModeRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"值来源模式"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: Mode
+                Type: ComboBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Class: Reference
+                  Target: ns=3;i=480
+                  Direction: Forward
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                - Name: Model
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: ItemKind
+                    Type: PropertyType
+                    DataType: NodeId
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: SelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                - Name: SelectedItem
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: UISelectedItem
+                  Type: BaseDataVariableType
+                  DataType: NodeId
+                  AccessLevel: Read
+                - Name: UISelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  AccessLevel: Read
+                - Name: Item
+                  Type: Alias
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: DisplayValuePath
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Label"
+                - Name: SelectedValuePath
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Key"
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ModelSourceRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"Model 变量"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ModelSource
+                Type: ComboBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Class: Reference
+                  Target: ns=3;i=480
+                  Direction: Forward
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                - Name: Model
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: ItemKind
+                    Type: PropertyType
+                    DataType: NodeId
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: SelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                - Name: SelectedItem
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: UISelectedItem
+                  Type: BaseDataVariableType
+                  DataType: NodeId
+                  AccessLevel: Read
+                - Name: UISelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  AccessLevel: Read
+                - Name: Item
+                  Type: Alias
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: DisplayValuePath
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Label"
+                - Name: SelectedValuePath
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Key"
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ArrayIndexRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"数组下标"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ArrayIndex
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"-1"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: DbValueSourceRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"数据库最新值字段"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: DbValueSource
+                Type: ComboBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Class: Reference
+                  Target: ns=3;i=480
+                  Direction: Forward
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                - Name: Model
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: ItemKind
+                    Type: PropertyType
+                    DataType: NodeId
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: SelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                - Name: SelectedItem
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: UISelectedItem
+                  Type: BaseDataVariableType
+                  DataType: NodeId
+                  AccessLevel: Read
+                - Name: UISelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  AccessLevel: Read
+                - Name: Item
+                  Type: Alias
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: DisplayValuePath
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Label"
+                - Name: SelectedValuePath
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Key"
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: DataSourceRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"NamespaceIndex":7,"TextId":"ReportDataSource"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: DataSource
+                Type: ComboBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Class: Reference
+                  Target: ns=3;i=480
+                  Direction: Forward
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                - Name: Model
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: ItemKind
+                    Type: PropertyType
+                    DataType: NodeId
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: SelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                - Name: SelectedItem
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: UISelectedItem
+                  Type: BaseDataVariableType
+                  DataType: NodeId
+                  AccessLevel: Read
+                - Name: UISelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  AccessLevel: Read
+                - Name: Item
+                  Type: Alias
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: DisplayValuePath
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Label"
+                - Name: SelectedValuePath
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Key"
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: TableRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"数据表"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: Table
+                Type: ComboBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Class: Reference
+                  Target: ns=3;i=480
+                  Direction: Forward
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                - Name: Model
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: ItemKind
+                    Type: PropertyType
+                    DataType: NodeId
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: SelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                - Name: SelectedItem
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: UISelectedItem
+                  Type: BaseDataVariableType
+                  DataType: NodeId
+                  AccessLevel: Read
+                - Name: UISelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  AccessLevel: Read
+                - Name: Item
+                  Type: Alias
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: DisplayValuePath
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Label"
+                - Name: SelectedValuePath
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Key"
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: TimeColumnRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"时间/排序字段"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: TimeColumn
+                Type: ComboBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Class: Reference
+                  Target: ns=3;i=480
+                  Direction: Forward
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                - Name: Model
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: ItemKind
+                    Type: PropertyType
+                    DataType: NodeId
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: SelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                - Name: SelectedItem
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: UISelectedItem
+                  Type: BaseDataVariableType
+                  DataType: NodeId
+                  AccessLevel: Read
+                - Name: UISelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  AccessLevel: Read
+                - Name: Item
+                  Type: Alias
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: DisplayValuePath
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Label"
+                - Name: SelectedValuePath
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Key"
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: FromUtcRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"开始 UTC（可空）"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: FromUtc
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: PlaceholderText
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"2026-11-17T00:00:00Z"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ToUtcRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"结束 UTC（可空）"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ToUtc
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":""}
+                - Name: PlaceholderText
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"2026-11-17T08:00:00Z"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: MaxRowsRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"最大输出行数"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: MaxRows
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"1000"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: DescendingRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"表格按时间降序"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: Descending
+                Type: CheckBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Checked
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ColumnFieldRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"实际数据库字段"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ColumnField
+                Type: ComboBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Class: Reference
+                  Target: ns=3;i=480
+                  Direction: Forward
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                - Name: Model
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: ItemKind
+                    Type: PropertyType
+                    DataType: NodeId
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: SelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                - Name: SelectedItem
+                  Type: NodePointer
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: UISelectedItem
+                  Type: BaseDataVariableType
+                  DataType: NodeId
+                  AccessLevel: Read
+                - Name: UISelectedValue
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  AccessLevel: Read
+                - Name: Item
+                  Type: Alias
+                  DataType: NodeId
+                  Children:
+                  - Name: Kind
+                    Type: PropertyType
+                    DataType: NodeId
+                - Name: DisplayValuePath
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Label"
+                - Name: SelectedValuePath
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "{Item}/Key"
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: AddColumnActions
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: AddColumn
+                Type: Button
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 262.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 36.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"添加映射列"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: BackgroundColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#d6def2"
+                - Name: TextColor
+                  Type: BaseDataVariableType
+                  DataType: Color
+                  Value: "#26354a"
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 227.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: BottomMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 57.0
+          - Name: Visible
+            Type: BaseDataVariableType
+            DataType: Boolean
+        - Name: DiscardInput
+          Type: Button
+          Children:
+          - Name: RightMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 270.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 40.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":"放弃当前组件输入"}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 12.0
+          - Name: BackgroundColor
+            Type: BaseDataVariableType
+            DataType: Color
+            Value: "#d6def2"
+          - Name: TextColor
+            Type: BaseDataVariableType
+            DataType: Color
+            Value: "#26354a"
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: BottomMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 5.0
+          - Name: VerticalAlignment
+            Type: BaseDataVariableType
+            DataType: VerticalAlignment
+            Value: 1
+        - Name: VerticalAlignment
+          Type: BaseDataVariableType
+          DataType: VerticalAlignment
+          Value: 3
+      - Name: HorizontalGap
         Type: BaseDataVariableType
-        DataType: ResourceUri
-        Value: "ns=7;%APPLICATIONDIR%/Report/Test.pdf"
-      - Name: CurrentPage
+        DataType: Size
+        Value: 8.0
+      - Name: TopMargin
         Type: BaseDataVariableType
-        DataType: Int32
-      - Name: Width
-        Type: BaseVariableType
         DataType: Size
-        ModellingRule: Optional
-        Value: 400.0
-      - Name: Height
-        Type: BaseVariableType
+        Value: 12.0
+      - Name: LeftMargin
+        Type: BaseDataVariableType
         DataType: Size
-        ModellingRule: Optional
-        Value: 300.0
+        Value: 12.0
+      - Name: BottomMargin
+        Type: BaseDataVariableType
+        DataType: Size
+        Value: 12.0
+      - Name: VerticalAlignment
+        Type: BaseDataVariableType
+        DataType: VerticalAlignment
+        Value: 3
+      - Name: RightMargin
+        Type: BaseDataVariableType
+        DataType: Size
+        Value: 12.0
       - Name: HorizontalAlignment
-        Type: BaseVariableType
+        Type: BaseDataVariableType
         DataType: HorizontalAlignment
-        ModellingRule: Optional
+        Value: 3
+    - Name: Confirmation
+      Type: Panel
+      Children:
+      - Name: Width
+        Type: BaseDataVariableType
+        DataType: Size
+        Value: 1280.0
+      - Name: Height
+        Type: BaseDataVariableType
+        DataType: Size
+        Value: 900.0
+      - Name: Shade
+        Type: Rectangle
+        Children:
+        - Name: Width
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 1280.0
+        - Name: Height
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 900.0
+        - Name: HorizontalAlignment
+          Type: BaseDataVariableType
+          DataType: HorizontalAlignment
+          Value: 3
+        - Name: VerticalAlignment
+          Type: BaseDataVariableType
+          DataType: VerticalAlignment
+          Value: 3
+        - Name: FillColor
+          Type: BaseDataVariableType
+          DataType: Color
+          Value: "#99000000"
+      - Name: Card
+        Type: Rectangle
+        Children:
+        - Name: Width
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 480.0
+        - Name: Height
+          Type: BaseDataVariableType
+          DataType: Size
+          Value: 240.0
+        - Name: ConfirmationMessage
+          Type: Label
+          Children:
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 440.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 140.0
+          - Name: Text
+            Type: BaseDataVariableType
+            DataType: LocalizedText
+            Value: {"LocaleId":"en-US","Text":""}
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: FontSize
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 14.0
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 16.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 20.0
+        - Name: ConfirmationActions
+          Type: RowLayout
+          Children:
+          - Name: Width
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 440.0
+          - Name: Height
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 44.0
+          - Name: ConfirmSave
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 140.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 40.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"保存并继续"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: ConfirmDiscard
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 140.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 40.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"放弃修改"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: ConfirmCancel
+            Type: Button
+            Children:
+            - Name: Width
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 140.0
+            - Name: Height
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 40.0
+            - Name: Text
+              Type: BaseDataVariableType
+              DataType: LocalizedText
+              Value: {"LocaleId":"en-US","Text":"取消"}
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: FontSize
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 12.0
+            - Name: BackgroundColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#d6def2"
+            - Name: TextColor
+              Type: BaseDataVariableType
+              DataType: Color
+              Value: "#26354a"
+          - Name: TopMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 174.0
+          - Name: LeftMargin
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 20.0
+        - Name: HorizontalAlignment
+          Type: BaseDataVariableType
+          DataType: HorizontalAlignment
+          Value: 2
+        - Name: VerticalAlignment
+          Type: BaseDataVariableType
+          DataType: VerticalAlignment
+          Value: 2
+        - Name: FillColor
+          Type: BaseDataVariableType
+          DataType: Color
+          Value: "#f1f4fb"
+        - Name: BorderColor
+          Type: BaseDataVariableType
+          DataType: Color
+          Value: "#526b9d"
+      - Name: HorizontalAlignment
+        Type: BaseDataVariableType
+        DataType: HorizontalAlignment
         Value: 3
       - Name: VerticalAlignment
-        Type: BaseVariableType
+        Type: BaseDataVariableType
         DataType: VerticalAlignment
-        ModellingRule: Optional
         Value: 3
-      - Name: ZoomMode
+      - Name: Visible
         Type: BaseDataVariableType
-        DataType: PdfViewerZoomMode
-        ModellingRule: Optional
-        Value: 2
-      - Name: ScrollBarStyle
-        Type: BaseDataVariableType
-        DataType: String
-        ModellingRule: Optional
-        Value: "Default"
-    - Name: ContentAlignment
-      Type: BaseVariableType
-      DataType: ContentHorizontalAlignment
-      ModellingRule: Optional
-      Value: 1
+        DataType: Boolean
+    - Name: HorizontalAlignment
+      Type: BaseDataVariableType
+      DataType: HorizontalAlignment
+      Value: 3
+    - Name: VerticalAlignment
+      Type: BaseDataVariableType
+      DataType: VerticalAlignment
+      Value: 3
+  - Name: ReportBuilderEditorLogic
+    Type: NetLogic
+    Children:
+    - Class: Method
+      Name: NewReport
+    - Class: Method
+      Name: OpenReport
+    - Class: Method
+      Name: SaveReport
+    - Class: Method
+      Name: SaveAsReport
+    - Class: Method
+      Name: AddColumn
+    - Class: Method
+      Name: RemoveColumn
+    - Class: Method
+      Name: ColumnUp
+    - Class: Method
+      Name: ColumnDown
+    - Class: Method
+      Name: GeneratePdf
+    - Class: Method
+      Name: AddHeader
+    - Class: Method
+      Name: AddSections
+    - Class: Method
+      Name: AddFooter
+    - Class: Method
+      Name: ShowProperties
+    - Class: Method
+      Name: ShowBindings
+    - Class: Method
+      Name: DiscardInput
+    - Class: Method
+      Name: ConfirmSave
+    - Class: Method
+      Name: ConfirmDiscard
+    - Class: Method
+      Name: ConfirmCancel
+    - Class: Method
+      Name: DeleteReport
+- Name: ReportComponentRow
+  Id: g=2f88392edabe442d8983e4ac4d1e278d
+  Supertype: RowLayout
+  ReferenceType: HasComponent
+  Children:
+  - Name: Width
+    Type: BaseDataVariableType
+    DataType: Size
+    Value: 232.0
+  - Name: Height
+    Type: BaseDataVariableType
+    DataType: Size
+    Value: 36.0
+  - Name: Select
+    Type: Button
+    Children:
+    - Name: Width
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 116.0
+    - Name: Height
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 32.0
+    - Name: Text
+      Type: BaseDataVariableType
+      DataType: LocalizedText
+      Value: {"LocaleId":"en-US","Text":"组件"}
+    - Name: FontFamily
+      Type: BaseDataVariableType
+      DataType: Font
+      Value: "Microsoft YaHei UI"
+    - Name: FontSize
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 12.0
+    - Name: BackgroundColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#d6def2"
+    - Name: TextColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#26354a"
+  - Name: Down
+    Type: Button
+    Children:
+    - Name: Width
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 32.0
+    - Name: Height
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 32.0
+    - Name: Text
+      Type: BaseDataVariableType
+      DataType: LocalizedText
+      Value: {"LocaleId":"en-US","Text":"↓"}
+    - Name: FontFamily
+      Type: BaseDataVariableType
+      DataType: Font
+      Value: "Microsoft YaHei UI"
+    - Name: FontSize
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 12.0
+    - Name: BackgroundColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#d6def2"
+    - Name: TextColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#26354a"
+  - Name: Up
+    Type: Button
+    Children:
+    - Name: Width
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 32.0
+    - Name: Height
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 32.0
+    - Name: Text
+      Type: BaseDataVariableType
+      DataType: LocalizedText
+      Value: {"LocaleId":"en-US","Text":"↑"}
+    - Name: FontFamily
+      Type: BaseDataVariableType
+      DataType: Font
+      Value: "Microsoft YaHei UI"
+    - Name: FontSize
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 12.0
+    - Name: BackgroundColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#d6def2"
+    - Name: TextColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#26354a"
+  - Name: Remove
+    Type: Button
+    Children:
+    - Name: Width
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 32.0
+    - Name: Height
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 32.0
+    - Name: Text
+      Type: BaseDataVariableType
+      DataType: LocalizedText
+      Value: {"LocaleId":"en-US","Text":"×"}
+    - Name: FontFamily
+      Type: BaseDataVariableType
+      DataType: Font
+      Value: "Microsoft YaHei UI"
+    - Name: FontSize
+      Type: BaseDataVariableType
+      DataType: Size
+      Value: 12.0
+    - Name: BackgroundColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#d6def2"
+    - Name: TextColor
+      Type: BaseDataVariableType
+      DataType: Color
+      Value: "#26354a"
+  - Name: HorizontalGap
+    Type: BaseDataVariableType
+    DataType: Size
+    Value: 4.0

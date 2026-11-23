@@ -14,6 +14,7 @@ using FTOptix.EventLogger;
 using FTOptix.DataLogger;
 using FTOptix.ODBCStore;
 using FTOptix.Report;
+using FTOptix.OPCUAClient;
 #endregion
 
 public class LoginChangePasswordFormOutputMessageLogic : BaseNetLogic

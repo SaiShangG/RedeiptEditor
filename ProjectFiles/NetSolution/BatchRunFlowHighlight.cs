@@ -6,6 +6,7 @@ using FTOptix.UI;
 using FTOptix.HMIProject;
 using FTOptix.Core;
 using FTOptix.Report;
+using FTOptix.OPCUAClient;
 #endregion
 
 /// <summary>批次运行列表高亮（GenerateBatchRunFlow 未启动时也可扫描 UI 树着色）。</summary>

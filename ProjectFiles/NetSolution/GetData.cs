@@ -18,6 +18,7 @@ using FTOptix.SQLiteStore;
 
 using FTOptix.Store;
 using FTOptix.Report;
+using FTOptix.OPCUAClient;
 
 #endregion
 

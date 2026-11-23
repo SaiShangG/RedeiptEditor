@@ -420,6 +420,7 @@ Children:
     DataType: String
     Value: "BatchRecipeEditorAuditDB"
 - Name: PhaseParametersDB
+  Id: g=4359bf8b45381657e5efcb7f645bf44b
   Type: SQLiteStore
   Children:
   - Name: Tables
@@ -528,34 +529,6 @@ Children:
       - Name: RecordLimit
         Type: BaseDataVariableType
         DataType: UInt32
-    - Name: PhaseType2
-      Type: SQLiteStoreTable
-      Children:
-      - Class: Reference
-        Target: ns=8;i=12
-        Direction: Forward
-      - Class: Reference
-        Target: ns=8;i=15
-        Direction: Forward
-      - Class: Reference
-        Target: ns=8;i=21
-        Direction: Forward
-      - Class: Reference
-        Target: ns=8;i=20
-        Direction: Forward
-      - Name: Columns
-        Type: BaseObjectType
-        Children:
-        - Name: PhaseTemplateTypeID
-          Type: StoreColumn
-          DataType: Int16
-          Value: 2
-        - Name: PhaseParameterInfoID
-          Type: StoreColumn
-          DataType: Int32
-      - Name: RecordLimit
-        Type: BaseDataVariableType
-        DataType: UInt32
   - Class: Reference
     Target: ns=9;i=30
     Direction: Forward
@@ -631,6 +604,7 @@ Children:
     - Class: Method
       Name: GenerateColumns
 - Name: PhaseAuditDB
+  Id: g=28358099b9feb67c101302fc470c3d18
   Type: SQLiteStore
   Children:
   - Name: Tables
@@ -816,3 +790,139 @@ Children:
   - Class: Reference
     Target: ns=8;i=59
     Direction: Forward
+- Name: ReportBuilder
+  Id: g=874f3f8ac3ddcfd319a2cdf3a9eeae1f
+  Type: SQLiteStore
+  Children:
+  - Name: Tables
+    Type: BaseObjectType
+    Children:
+    - Name: ReportBuilder
+      Type: SQLiteStoreTable
+      Children:
+      - Class: Reference
+        Target: ns=8;i=12
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=15
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=21
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=20
+        Direction: Forward
+      - Name: Columns
+        Type: BaseObjectType
+        Children:
+        - Name: Timestamp
+          Type: StoreColumn
+          DataType: UtcTime
+        - Name: LocalTimestamp
+          Type: StoreColumn
+          DataType: DateTime
+        - Name: Pressure
+          Type: StoreColumn
+          DataType: Int32
+        - Name: Temp
+          Type: StoreColumn
+          DataType: Int32
+      - Name: RecordLimit
+        Type: BaseDataVariableType
+        DataType: UInt32
+        Value: 1000
+    - Name: TagUnit
+      Type: SQLiteStoreTable
+      Children:
+      - Class: Reference
+        Target: ns=8;i=12
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=15
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=21
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=20
+        Direction: Forward
+      - Name: Columns
+        Type: BaseObjectType
+        Children:
+        - Name: Tag Name
+          Type: StoreColumn
+          DataType: String
+        - Name: Tag Description
+          Type: StoreColumn
+          DataType: String
+        - Name: Tag Unit
+          Type: StoreColumn
+          DataType: String
+  - Class: Reference
+    Target: ns=9;i=30
+    Direction: Forward
+  - Class: Reference
+    Target: ns=9;i=33
+    Direction: Forward
+  - Name: MaxColumnNameLength
+    Type: BaseDataVariableType
+    DataType: UInt32
+    AccessLevel: Read
+  - Name: MaxColumnCount
+    Type: BaseDataVariableType
+    DataType: UInt32
+    AccessLevel: Read
+  - Name: DataTypeCompatibilityMap
+    Type: BaseDataVariableType
+    DataType: NodeId
+    AccessLevel: Read
+    ValueRank: OneOrMoreDimensions
+    ArrayDimensions: [0,0]
+  - Name: Status
+    Type: PropertyType
+    DataType: StoreStatus
+    AccessLevel: Read
+    Value: 2
+  - Class: Reference
+    Target: ns=8;i=22
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=67
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=6
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=8
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=25
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=38
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=41
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=44
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=53
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=55
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=57
+    Direction: Forward
+  - Class: Reference
+    Target: ns=8;i=59
+    Direction: Forward
+  - Name: Filename
+    Type: BaseDataVariableType
+    DataType: String
+    Value: "ReportBuilder"
+  - Name: InMemory
+    Type: BaseDataVariableType
+    DataType: Boolean

@@ -4,6 +4,7 @@ using UAManagedCore;
 using FTOptix.HMIProject;
 using FTOptix.NetLogic;
 using FTOptix.Report;
+using FTOptix.OPCUAClient;
 #endregion
 
 public class RandomData : BaseNetLogic

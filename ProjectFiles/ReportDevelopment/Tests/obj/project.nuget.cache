@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "+Cc/+mH68uM=",
+  "success": true,
+  "projectFilePath": "D:\\Work\\2026\\Optix\\Cytiva\\4.15\\RedeiptEditor\\ProjectFiles\\ReportDevelopment\\Tests\\ReportDefinitionTests.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\SShang1\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.32\\microsoft.netcore.app.ref.8.0.32.nupkg.sha512",
+    "C:\\Users\\SShang1\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.32\\microsoft.windowsdesktop.app.ref.8.0.32.nupkg.sha512",
+    "C:\\Users\\SShang1\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.32\\microsoft.aspnetcore.app.ref.8.0.32.nupkg.sha512",
+    "C:\\Users\\SShang1\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.32\\microsoft.netcore.app.host.win-x64.8.0.32.nupkg.sha512"
+  ],
+  "logs": []
+}

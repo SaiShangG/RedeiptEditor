@@ -10,6 +10,7 @@ using FTOptix.EventLogger;
 using FTOptix.DataLogger;
 using FTOptix.ODBCStore;
 using FTOptix.Report;
+using FTOptix.OPCUAClient;
 #endregion
 
 /// <summary>NetLogic JsonFile（ResourceUri）变量 → 磁盘路径；加载 JSON 请用 <see cref="PhaseUILayoutModel"/>。</summary>

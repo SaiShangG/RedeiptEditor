@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\NetSolution\NetLogic\ReportLogic\ReportDefinition.cs" Link="ReportDefinition.cs" />
+    <Compile Include="..\..\NetSolution\NetLogic\ReportLogic\ReportDefinitionRepository.cs" Link="ReportDefinitionRepository.cs" />
+    <Compile Include="..\..\NetSolution\NetLogic\ReportLogic\ReportFieldDescriptor.cs" Link="ReportFieldDescriptor.cs" />
+  </ItemGroup>
+</Project>

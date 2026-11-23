@@ -20,6 +20,7 @@ using FTOptix.CommunicationDriver;
 using FTOptix.Core;
 using FTOptix.EventLogger;
 using FTOptix.Report;
+using FTOptix.OPCUAClient;
 #endregion
 
 public class GenerateRunningTreeList : BaseNetLogic

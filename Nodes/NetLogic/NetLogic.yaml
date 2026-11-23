@@ -355,3 +355,4 @@ Children:
   - Name: TagNodes
     Type: BaseDataVariableType
     DataType: NodeId
+- File: ReportLogic/ReportLogic.yaml

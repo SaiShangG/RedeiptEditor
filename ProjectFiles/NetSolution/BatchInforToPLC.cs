@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text.Json;
 using FTOptix.Report;
+using FTOptix.OPCUAClient;
 #endregion
 
 /// <summary>

@@ -1,0 +1,15 @@
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\bin\Debug\net8.0\ReportDefinitionTests.exe
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\bin\Debug\net8.0\ReportDefinitionTests.deps.json
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\bin\Debug\net8.0\ReportDefinitionTests.runtimeconfig.json
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\bin\Debug\net8.0\ReportDefinitionTests.dll
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\bin\Debug\net8.0\ReportDefinitionTests.pdb
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.GeneratedMSBuildEditorConfig.editorconfig
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.AssemblyInfoInputs.cache
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.AssemblyInfo.cs
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.csproj.CoreCompileInputs.cache
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.sourcelink.json
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.dll
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\refint\ReportDefinitionTests.dll
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.pdb
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ReportDefinitionTests.genruntimeconfig.cache
+D:\Work\2026\Optix\Cytiva\4.15\RedeiptEditor\ProjectFiles\ReportDevelopment\Tests\obj\Debug\net8.0\ref\ReportDefinitionTests.dll
