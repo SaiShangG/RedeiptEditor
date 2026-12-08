@@ -93,24 +93,24 @@ public partial class ReportBuilderEditorLogic
         ReportComponentDefinition added;
         if (key == PageBreakKey)
         {
-            ReportDefinition.Require(region == ReportRegion.Sections, "分页符只能添加到正文。");
-            added = new ReportComponentDefinition { Region = region, Kind = ReportComponentKind.PageBreak, TemplateName = "分页符" };
+            ReportDefinition.Require(region == ReportRegion.Sections, "Page breaks can only be added to body sections.");
+            added = new ReportComponentDefinition { Region = region, Kind = ReportComponentKind.PageBreak, TemplateName = "Page Break" };
         }
         else
         {
             var template = Service.Catalog.Templates().SingleOrDefault(t => t.Key == key && t.Region == region);
-            ReportDefinition.Require(template != null, "请选择该区域的可用模板。");
+            ReportDefinition.Require(template != null, "Select an available template for this region.");
             added = template.CreateComponent();
             if (template.IsTable)
             {
                 string table = Selected("Table");
-                ReportDefinition.Require(!string.IsNullOrEmpty(table), "没有可用的数据库表。");
+                ReportDefinition.Require(!string.IsNullOrEmpty(table), "No database tables are available.");
                 added.Table = new ReportTableDefinition { SourceId = Selected("DataSource"), TableName = table };
             }
         }
         draft.Components.Add(added);
         RefreshComponents(added.InstanceId.ToString("N"));
-        Message("已添加 " + added.TemplateName + "；生成前请完成字段与绑定。");
+        Message("Added " + added.TemplateName + ". Configure fields and data binding before generating.");
     });
 
     private void ClearComponentRows()
@@ -145,7 +145,7 @@ public partial class ReportBuilderEditorLogic
                 var row = InformationModel.MakeObject<RowLayout>("Instance_" + id.ToString("N"), rowType.NodeId);
                 rows.Add(row);
                 var select = row.Get<Button>("Select");
-                select.Text = (i + 1) + ". " + components[i].TemplateName;
+                select.Text = (i + 1) + ". " + (components[i].Kind == ReportComponentKind.PageBreak ? "Page Break" : components[i].TemplateName);
                 select.BackgroundColor = id == selectedInstanceId ? new Color(255, 0x99, 0xb4, 0xe8) : new Color(255, 0xe7, 0xec, 0xf8);
                 WireRow(select, () => SelectInstance(id));
                 var up = row.Get<Button>("Up");
@@ -177,7 +177,7 @@ public partial class ReportBuilderEditorLogic
     private void SelectInstance(Guid id)
     {
         CommitEditors();
-        ReportDefinition.Require(draft.Components.Any(c => c.InstanceId == id), "该组件已被移除。");
+        ReportDefinition.Require(draft.Components.Any(c => c.InstanceId == id), "This component has been removed.");
         if (selectedInstanceId == id)
             return;
         selectedInstanceId = id;
@@ -191,8 +191,9 @@ public partial class ReportBuilderEditorLogic
     private void ConfirmRemove(Guid id)
     {
         var target = draft.Components.Single(c => c.InstanceId == id);
-        ShowConfirmation("移除组件“" + target.TemplateName + "”？只修改当前草稿，不删除模板。"
-            + (id == selectedInstanceId && pendingInputs.Count > 0 ? "\n该组件尚未提交的输入将被放弃。" : ""), () =>
+        string name = target.Kind == ReportComponentKind.PageBreak ? "Page Break" : target.TemplateName;
+        ShowConfirmation("Remove component '" + name + "'? Only the current draft will change; the template will not be deleted."
+            + (id == selectedInstanceId && pendingInputs.Count > 0 ? "\nThis component's uncommitted input will be discarded." : ""), () =>
         {
             if (id != selectedInstanceId)
                 CommitEditors();
@@ -203,22 +204,24 @@ public partial class ReportBuilderEditorLogic
             if (id == selectedInstanceId)
                 selectedInstanceId = region.Count == 0 ? Guid.Empty : region[Math.Min(index, region.Count - 1)].InstanceId;
             RefreshComponents();
-            Message("组件已从草稿移除；保存后才更新定义。");
-        }, false, "移除");
+            Message("Component removed from the draft. Save to update the definition.");
+        }, false, "Remove");
     }
 
-    private void CommitEditors(bool allowIncompleteBinding = false)
+    private void CommitEditors(bool allowIncompleteBinding = false, bool preserveColumnSource = false)
     {
         var candidate = ReportJson.Clone(draft);
         candidate.Name = Value("ReportName");
-        ReportDefinition.Require(!string.IsNullOrWhiteSpace(candidate.Name) && candidate.Name.Length <= 200, "报表名称必须为 1～200 个字符。");
+        ReportDefinition.Require(!string.IsNullOrWhiteSpace(candidate.Name) && candidate.Name.Length <= 200, "Report name must contain 1-200 characters.");
         var nextComponent = candidate.Components.SingleOrDefault(c => c.InstanceId == selectedInstanceId);
-        string fieldKey = field?.FieldKey;
+        string fieldPath = field?.Path;
         Guid? columnId = column?.ColumnId;
         if (nextComponent != null && nextComponent.Kind == ReportComponentKind.Template)
         {
             nextComponent.Width = string.IsNullOrWhiteSpace(Value("ComponentWidth")) ? null : Number("ComponentWidth");
             nextComponent.Height = string.IsNullOrWhiteSpace(Value("ComponentHeight")) ? null : Number("ComponentHeight");
+            nextComponent.SpacingBefore = string.IsNullOrWhiteSpace(Value("ComponentSpacingBefore")) ? 0 : Number("ComponentSpacingBefore");
+            nextComponent.SpacingAfter = string.IsNullOrWhiteSpace(Value("ComponentSpacingAfter")) ? 0 : Number("ComponentSpacingAfter");
             if (field != null)
             {
                 var nextField = ReadFieldEditor();
@@ -227,11 +230,11 @@ public partial class ReportBuilderEditorLogic
                     fieldDescriptor.ValidateValue(mode == ReportValueMode.Inherit ? fieldDescriptor.Text : nextField.Text);
                 else if (mode == ReportValueMode.ModelValue)
                     Service.Catalog.ReadModelValue(nextField, fieldDescriptor);
-                nextComponent.Fields[nextComponent.Fields.FindIndex(f => f.FieldKey == fieldKey)] = nextField;
+                nextComponent.Fields[nextComponent.Fields.FindIndex(f => f.Path == fieldPath)] = nextField;
             }
             var template = Service.Catalog.Resolve(nextComponent);
             bool needsTable = template.IsTable || nextComponent.Table != null
-                || nextComponent.Fields.Any(f => template.Fields.Single(d => d.FieldKey == f.FieldKey).ResolveMode(f.Mode) == ReportValueMode.DatabaseScalar);
+                || nextComponent.Fields.Any(f => template.Fields.Single(d => d.Path == f.Path).ResolveMode(f.Mode) == ReportValueMode.DatabaseScalar);
             if (needsTable)
                 nextComponent.Table = new ReportTableDefinition
                 {
@@ -249,7 +252,7 @@ public partial class ReportBuilderEditorLogic
                 var nextColumn = new ReportColumnDefinition
                 {
                     ColumnId = column.ColumnId,
-                    SourceField = Selected("ColumnField"),
+                    SourceField = preserveColumnSource ? column.SourceField : Selected("ColumnField"),
                     Title = Value("ColumnTitle"),
                     Format = Value("ColumnFormat"),
                     Unit = Value("ColumnUnit"),
@@ -263,7 +266,7 @@ public partial class ReportBuilderEditorLogic
             candidate.ValidateShape();
         draft = candidate;
         component = nextComponent;
-        field = component?.Fields.SingleOrDefault(f => f.FieldKey == fieldKey);
+        field = component?.Fields.SingleOrDefault(f => f.Path == fieldPath);
         column = component?.Table?.Columns.SingleOrDefault(c => c.ColumnId == columnId);
         if (component?.Table != null)
             SetText("MaxRows", component.Table.MaxRows.ToString(CultureInfo.InvariantCulture));
@@ -293,13 +296,15 @@ public partial class ReportBuilderEditorLogic
     {
         bool template = component?.Kind == ReportComponentKind.Template;
         bool table = template && Service.Catalog.Resolve(component).IsTable;
-        ((Label)controls["SelectedComponent"]).Text = component == null ? "请选择左侧的组件实例。"
-            : component.Kind == ReportComponentKind.PageBreak ? "分页符：下一个正文区段从新页开始；数据绑定不适用。"
+        ((Label)controls["SelectedComponent"]).Text = component == null ? "Select a component on the left."
+            : component.Kind == ReportComponentKind.PageBreak ? "Page Break: the next body section starts on a new page. Data binding does not apply."
             : component.TemplateName + " / " + component.Region + "\n" + component.InstanceId.ToString("N").Substring(0, 8);
         EditorRow("FieldRow").Visible = field != null;
         EditorRow("ColumnRow").Visible = table;
         EditorRow("ComponentWidthRow").Visible = template;
         EditorRow("ComponentHeightRow").Visible = template;
+        EditorRow("ComponentSpacingBeforeRow").Visible = template;
+        EditorRow("ComponentSpacingAfterRow").Visible = template;
         foreach (string name in new[] { "FieldTextRow", "FieldFontRow", "FieldFormatRow", "FieldUnitRow", "FieldPreviewRow",
             "ModeRow", "ModelSourceRow", "ArrayIndexRow", "DbValueSourceRow" })
             EditorRow(name).Visible = field != null;
@@ -330,19 +335,19 @@ public partial class ReportBuilderEditorLogic
     public void ShowBindings() => Run(() => { CommitEditors(); bindingPage = true; RefreshInspector(); });
 
     [ExportMethod]
-    public void DiscardInput() => Run(() => ShowConfirmation("放弃当前组件尚未提交的输入？已经提交到草稿的设置保持不变。", () =>
+    public void DiscardInput() => Run(() => ShowConfirmation("Discard this component's uncommitted input? Settings already committed to the draft will remain unchanged.", () =>
     {
         RefreshComponents();
         CaptureInputs();
-        Message("已恢复当前组件输入。");
-    }, false, "放弃输入"));
+        Message("Component input restored.");
+    }, false, "Discard Input"));
 
     private void ConfirmUnsaved(Action continuation)
     {
         if (!HasEdits())
             continuation();
         else
-            ShowConfirmation("当前报表有未保存的修改。\n保存后继续，或明确放弃修改？", continuation, true, "放弃修改");
+            ShowConfirmation("The current report has unsaved changes.\nSave and continue, or discard the changes?", continuation, true, "Discard Changes");
     }
 
     private void ShowConfirmation(string message, Action action, bool canSave, string discardText)
@@ -375,30 +380,30 @@ public partial class ReportBuilderEditorLogic
     [ExportMethod]
     public void ConfirmDiscard() => Run(() =>
     {
-        ReportDefinition.Require(confirmation.Visible && confirmedAction != null, "没有待确认的操作。");
+        ReportDefinition.Require(confirmation.Visible && confirmedAction != null, "There is no operation awaiting confirmation.");
         var action = confirmedAction;
         HideConfirmation();
         action();
     });
 
     [ExportMethod]
-    public void ConfirmCancel() => Run(() => { HideConfirmation(); Message("操作已取消，草稿与输入保持不变。"); });
+    public void ConfirmCancel() => Run(() => { HideConfirmation(); Message("Operation cancelled. Draft and input remain unchanged."); });
 
     [ExportMethod]
     public void DeleteReport() => Run(() =>
     {
-        ReportDefinition.Require(draft.Revision > 0, "未保存草稿不能删除定义。");
+        ReportDefinition.Require(draft.Revision > 0, "An unsaved draft has no definition to delete.");
         Guid id = draft.ReportId;
         int revision = draft.Revision;
-        ShowConfirmation("删除报表“" + draft.Name + "” [" + id.ToString("N").Substring(0, 8) + "]？\n"
-            + "当前修改将被放弃；模板和历史 PDF 保留。", () => Work(() =>
+        ShowConfirmation("Delete report '" + draft.Name + "' [" + id.ToString("N").Substring(0, 8) + "]?\n"
+            + "Current changes will be discarded; templates and historical PDFs will be retained.", () => Work(() =>
         {
             try
             {
                 Service.Delete(id, revision);
                 ResetDraft();
                 RefreshReportList();
-                Message("报表定义已删除；历史 PDF 保留。");
+                Message("Report definition deleted. Historical PDFs have been retained.");
             }
             catch
             {
@@ -409,7 +414,7 @@ public partial class ReportBuilderEditorLogic
                 }
                 throw;
             }
-        }), false, "删除报表");
+        }), false, "Delete Report");
     });
 
     private Dictionary<string, string> ReadInputs()
@@ -466,21 +471,21 @@ public partial class ReportBuilderEditorLogic
         displayedPdfInfo = "";
         viewer.Visible = false;
         ((Label)controls["EmptyState"]).Visible = true;
-        ((Label)controls["PdfInfo"]).Text = "尚未生成 PDF";
+        ((Label)controls["PdfInfo"]).Text = "No PDF generated yet";
     }
 
     private void SubmitPdf()
     {
         ReportDefinition.Require(!editorJobs.Any(j => !IsCompleted(j)),
-            "本编辑器已有生成任务，请等待完成。");
+            "This editor already has a generation task. Wait for it to finish.");
         CommitEditors();
         Guid jobId = Service.Generate(draft);
         editorJobs.Add(new EditorJob { Id = jobId, Context = editorContext, Content = ReportJson.ContentKey(draft), Name = draft.Name });
         displayedContent = "";
         viewer.Visible = false;
         ((Label)controls["EmptyState"]).Visible = true;
-        ((Label)controls["PdfInfo"]).Text = "生成任务已排队：" + jobId.ToString("N").Substring(0, 8);
-        Message("生成任务已排队：" + jobId);
+        ((Label)controls["PdfInfo"]).Text = "Generation task queued: " + jobId.ToString("N").Substring(0, 8);
+        Message("Generation task queued: " + jobId);
         RefreshLayoutState();
     }
 
@@ -502,14 +507,14 @@ public partial class ReportBuilderEditorLogic
                     job.Completed = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
                 if (job.Context != editorContext)
                     continue;
-                Message("任务 " + job.Id.ToString("N").Substring(0, 8) + "：" + result.State + " " + result.Message);
+                Message("Task " + job.Id.ToString("N").Substring(0, 8) + ": " + result.State + " " + result.Message);
                 if (result.State == "Succeeded")
                     DisplayPdf(job);
                 else
                 {
                     viewer.Visible = false;
                     ((Label)controls["EmptyState"]).Visible = true;
-                    ((Label)controls["EmptyState"]).Text = result.State == "Failed" ? "本次生成失败，请查看下方错误。" : "任务状态：" + result.State;
+                    ((Label)controls["EmptyState"]).Text = result.State == "Failed" ? "Generation failed. See the error below." : "Task status: " + result.State;
                 }
             }
             catch (Exception exception)
@@ -536,8 +541,8 @@ public partial class ReportBuilderEditorLogic
         viewer.Visible = true;
         ((Label)controls["EmptyState"]).Visible = false;
         displayedContent = job.Content;
-        displayedPdfInfo = (job.IsPartial ? "【部分数据】" : "") + job.Name + " / "
-            + Path.GetFileName(job.Output) + "\n生成完成：" + job.Completed;
+        displayedPdfInfo = (job.IsPartial ? "[Partial Data] " : "") + job.Name + " / "
+            + Path.GetFileName(job.Output) + "\nGenerated: " + job.Completed;
     }
 
     private void RefreshLayoutState()
@@ -549,7 +554,7 @@ public partial class ReportBuilderEditorLogic
             && !editorJobs.Any(j => !IsCompleted(j));
         if (!string.IsNullOrEmpty(displayedContent))
             ((Label)controls["PdfInfo"]).Text = displayedPdfInfo
-                + (pendingInputs.Count > 0 || displayedContent != ReportJson.ContentKey(draft) ? "\n当前草稿已修改，PDF 尚未更新。" : "");
+                + (pendingInputs.Count > 0 || displayedContent != ReportJson.ContentKey(draft) ? "\nThe draft has changed; the PDF has not been updated." : "");
     }
 
     private void PreserveSessionDraft()

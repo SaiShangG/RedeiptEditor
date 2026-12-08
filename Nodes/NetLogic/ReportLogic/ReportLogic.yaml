@@ -49,5 +49,47 @@ Children:
     Type: BaseDataVariableType
     DataType: NodeId
     ValueRank: OneDimension
-    ArrayDimensions: [3]
-    Value: ["/Objects/RedeiptEditor/DataStores/BatchRecipeEditorAuditDB","/Objects/RedeiptEditor/DataStores/PhaseAuditDB","/Objects/RedeiptEditor/DataStores/PhaseParametersDB"]
+    ArrayDimensions: [4]
+    Value: ["/Objects/RedeiptEditor/DataStores/BatchRecipeEditorAuditDB","/Objects/RedeiptEditor/DataStores/PhaseAuditDB","/Objects/RedeiptEditor/DataStores/PhaseParametersDB","/Objects/RedeiptEditor/DataStores/ReceiptDB"]
+- Name: BatchProcessDataLog
+  Type: NetLogic
+  Children:
+  - Name: CurrentPhaseIndex
+    Type: BaseDataVariableType
+    DataType: Int32
+    Children:
+    - Name: DynamicLink
+      Type: DynamicLink
+      DataType: NodePath
+      Value: "../../../../CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/CurrentPhaseIndex"
+      Children:
+      - Name: Mode
+        Type: BaseVariableType
+        DataType: DynamicLinkMode
+        Value: 2
+  - Name: CurrentOperationIndex
+    Type: BaseDataVariableType
+    DataType: Int32
+    Children:
+    - Name: DynamicLink
+      Type: DynamicLink
+      DataType: NodePath
+      Value: "../../../../CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/CurrentOperationIndex"
+      Children:
+      - Name: Mode
+        Type: BaseVariableType
+        DataType: DynamicLinkMode
+        Value: 2
+  - Name: IsBatchRunning
+    Type: BaseDataVariableType
+    DataType: Boolean
+    Children:
+    - Name: DynamicLink
+      Type: DynamicLink
+      DataType: NodePath
+      Value: "../../../../CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/Batch/BatchStart"
+      Children:
+      - Name: Mode
+        Type: BaseVariableType
+        DataType: DynamicLinkMode
+        Value: 2

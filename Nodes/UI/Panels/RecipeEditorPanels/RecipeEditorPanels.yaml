@@ -7597,6 +7597,14 @@ Children:
         Type: BaseVariableType
         DataType: VerticalAlignment
         ModellingRule: Optional
+      - Name: Label1
+        Type: Label
+        Children:
+        - Name: Text
+          Type: BaseDataVariableType
+          DataType: LocalizedText
+          ModellingRule: Optional
+          Value: {"LocaleId":"en-US","Text":"Label1"}
     - Name: Container
       Type: Panel
       Children:
@@ -12445,6 +12453,17 @@ Children:
       DataType: VerticalAlignment
       ModellingRule: Optional
       Value: 3
+    - Name: Label1
+      Type: Label
+      Children:
+      - Name: Text
+        Type: BaseDataVariableType
+        DataType: LocalizedText
+        Children:
+        - Name: DynamicLink
+          Type: DynamicLink
+          DataType: NodePath
+          Value: "/Objects/RedeiptEditor/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/CurrentOperationIndex"
   - Name: HorizontalAlignment
     Type: BaseVariableType
     DataType: HorizontalAlignment
@@ -14956,7 +14975,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"报表配置"}
+            Value: {"LocaleId":"en-US","Text":"Report Configuration"}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -14998,7 +15017,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"名称"}
+              Value: {"LocaleId":"en-US","Text":"Name"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -15071,7 +15090,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"报表列表"}
+              Value: {"LocaleId":"en-US","Text":"Report List"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -15197,7 +15216,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"新建"}
+              Value: {"LocaleId":"en-US","Text":"New"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -15228,7 +15247,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"打开"}
+              Value: {"LocaleId":"en-US","Text":"Open"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -15259,7 +15278,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"保存"}
+              Value: {"LocaleId":"en-US","Text":"Save"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -15290,7 +15309,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"另存"}
+              Value: {"LocaleId":"en-US","Text":"Save As"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -15321,7 +15340,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"删除"}
+              Value: {"LocaleId":"en-US","Text":"Delete"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -15434,7 +15453,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"页眉"}
+                  Value: {"LocaleId":"en-US","Text":"Header"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -15604,7 +15623,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"正文"}
+                  Value: {"LocaleId":"en-US","Text":"Body"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -15774,7 +15793,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"页脚"}
+                  Value: {"LocaleId":"en-US","Text":"Footer"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -15964,7 +15983,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"生成 PDF"}
+              Value: {"LocaleId":"en-US","Text":"Generate PDF"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -16075,7 +16094,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"报表预览"}
+            Value: {"LocaleId":"en-US","Text":"Report Preview"}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -16110,7 +16129,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"尚未生成 PDF"}
+            Value: {"LocaleId":"en-US","Text":"No PDF generated yet"}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -16153,7 +16172,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"添加并配置组件后，点击左下“生成 PDF”。"}
+            Value: {"LocaleId":"en-US","Text":"Add and configure components, then click Generate PDF at the bottom left."}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -16240,7 +16259,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"等待报表服务就绪。"}
+            Value: {"LocaleId":"en-US","Text":"Waiting for the report service."}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -16342,7 +16361,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"组件设置"}
+            Value: {"LocaleId":"en-US","Text":"Component Settings"}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -16373,7 +16392,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"请选择左侧的组件实例。"}
+            Value: {"LocaleId":"en-US","Text":"Select a component on the left."}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -16434,7 +16453,7 @@ Children:
               - Name: Text
                 Type: BaseDataVariableType
                 DataType: LocalizedText
-                Value: {"LocaleId":"en-US","Text":"Label 路径"}
+                Value: {"LocaleId":"en-US","Text":"Label Path"}
               - Name: FontFamily
                 Type: BaseDataVariableType
                 DataType: Font
@@ -16548,7 +16567,7 @@ Children:
               - Name: Text
                 Type: BaseDataVariableType
                 DataType: LocalizedText
-                Value: {"LocaleId":"en-US","Text":"已配置列"}
+                Value: {"LocaleId":"en-US","Text":"Mapped Columns"}
               - Name: FontFamily
                 Type: BaseDataVariableType
                 DataType: Font
@@ -16674,7 +16693,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"组件属性"}
+              Value: {"LocaleId":"en-US","Text":"Properties"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -16705,7 +16724,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"数据绑定"}
+              Value: {"LocaleId":"en-US","Text":"Data Binding"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -16792,7 +16811,7 @@ Children:
             - Name: Height
               Type: BaseDataVariableType
               DataType: Size
-              Value: 536.0
+              Value: 612.0
             - Name: ComponentWidthRow
               Type: RowLayout
               Children:
@@ -16915,6 +16934,128 @@ Children:
                 Type: BaseDataVariableType
                 DataType: Size
                 Value: 4.0
+            - Name: ComponentSpacingBeforeRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"NamespaceIndex":7,"TextId":"ReportSpacingBefore"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ComponentSpacingBefore
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"0"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
+            - Name: ComponentSpacingAfterRow
+              Type: RowLayout
+              Children:
+              - Name: Width
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 262.0
+              - Name: Height
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 38.0
+              - Name: Caption
+                Type: Label
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 88.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"NamespaceIndex":7,"TextId":"ReportSpacingAfter"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+                - Name: FontSize
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 12.0
+                - Name: WordWrap
+                  Type: BaseDataVariableType
+                  DataType: Boolean
+                  Value: true
+              - Name: ComponentSpacingAfter
+                Type: TextBox
+                Children:
+                - Name: Width
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 166.0
+                - Name: Height
+                  Type: BaseDataVariableType
+                  DataType: Size
+                  Value: 32.0
+                - Name: Text
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  Value: {"LocaleId":"en-US","Text":"0"}
+                - Name: FontFamily
+                  Type: BaseDataVariableType
+                  DataType: Font
+                  Value: "Microsoft YaHei UI"
+              - Name: HorizontalGap
+                Type: BaseDataVariableType
+                DataType: Size
+                Value: 4.0
             - Name: FieldTextRow
               Type: RowLayout
               Children:
@@ -16940,7 +17081,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"显示文本"}
+                  Value: {"LocaleId":"en-US","Text":"Display Text"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17001,7 +17142,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"字号（空=模板）"}
+                  Value: {"LocaleId":"en-US","Text":"Font Size (blank=default)"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17062,7 +17203,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"值格式"}
+                  Value: {"LocaleId":"en-US","Text":"Value Format"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17123,7 +17264,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"单位"}
+                  Value: {"LocaleId":"en-US","Text":"Unit"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17176,7 +17317,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"输出预览"}
+                  Value: {"LocaleId":"en-US","Text":"Output Preview"}
                 - Name: Width
                   Type: BaseDataVariableType
                   DataType: Size
@@ -17191,7 +17332,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"请先添加组件并选择字段。"}
+                  Value: {"LocaleId":"en-US","Text":"Add a component and select a field."}
                 - Name: Width
                   Type: BaseDataVariableType
                   DataType: Size
@@ -17233,7 +17374,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"报表列标题"}
+                  Value: {"LocaleId":"en-US","Text":"Column Title"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17294,7 +17435,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"列格式"}
+                  Value: {"LocaleId":"en-US","Text":"Column Format"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17355,7 +17496,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"列单位"}
+                  Value: {"LocaleId":"en-US","Text":"Column Unit"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17416,7 +17557,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"列宽 mm"}
+                  Value: {"LocaleId":"en-US","Text":"Column Width (mm)"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17477,7 +17618,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"在 PDF 显示此列"}
+                  Value: {"LocaleId":"en-US","Text":"Show in PDF"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17538,7 +17679,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"上移"}
+                  Value: {"LocaleId":"en-US","Text":"Up"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17569,7 +17710,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"下移"}
+                  Value: {"LocaleId":"en-US","Text":"Down"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17600,7 +17741,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"移除列"}
+                  Value: {"LocaleId":"en-US","Text":"Remove"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17713,7 +17854,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"值来源模式"}
+                  Value: {"LocaleId":"en-US","Text":"Value Mode"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17827,7 +17968,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"Model 变量"}
+                  Value: {"LocaleId":"en-US","Text":"Model Variable"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -17941,7 +18082,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"数组下标"}
+                  Value: {"LocaleId":"en-US","Text":"Array Index"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18002,7 +18143,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"数据库最新值字段"}
+                  Value: {"LocaleId":"en-US","Text":"Latest Value Field"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18230,7 +18371,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"数据表"}
+                  Value: {"LocaleId":"en-US","Text":"Table"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18344,7 +18485,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"时间/排序字段"}
+                  Value: {"LocaleId":"en-US","Text":"Time / Sort Field"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18458,7 +18599,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"开始 UTC（可空）"}
+                  Value: {"LocaleId":"en-US","Text":"Start UTC (optional)"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18523,7 +18664,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"结束 UTC（可空）"}
+                  Value: {"LocaleId":"en-US","Text":"End UTC (optional)"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18588,7 +18729,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"最大输出行数"}
+                  Value: {"LocaleId":"en-US","Text":"Max Output Rows"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18649,7 +18790,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"表格按时间降序"}
+                  Value: {"LocaleId":"en-US","Text":"Time Descending"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18709,7 +18850,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"实际数据库字段"}
+                  Value: {"LocaleId":"en-US","Text":"Database Field"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18823,7 +18964,7 @@ Children:
                 - Name: Text
                   Type: BaseDataVariableType
                   DataType: LocalizedText
-                  Value: {"LocaleId":"en-US","Text":"添加映射列"}
+                  Value: {"LocaleId":"en-US","Text":"Add Column"}
                 - Name: FontFamily
                   Type: BaseDataVariableType
                   DataType: Font
@@ -18873,7 +19014,7 @@ Children:
           - Name: Text
             Type: BaseDataVariableType
             DataType: LocalizedText
-            Value: {"LocaleId":"en-US","Text":"放弃当前组件输入"}
+            Value: {"LocaleId":"en-US","Text":"Discard Component Input"}
           - Name: FontFamily
             Type: BaseDataVariableType
             DataType: Font
@@ -19042,7 +19183,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"保存并继续"}
+              Value: {"LocaleId":"en-US","Text":"Save and Continue"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -19073,7 +19214,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"放弃修改"}
+              Value: {"LocaleId":"en-US","Text":"Discard Changes"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -19104,7 +19245,7 @@ Children:
             - Name: Text
               Type: BaseDataVariableType
               DataType: LocalizedText
-              Value: {"LocaleId":"en-US","Text":"取消"}
+              Value: {"LocaleId":"en-US","Text":"Cancel"}
             - Name: FontFamily
               Type: BaseDataVariableType
               DataType: Font
@@ -19232,7 +19373,7 @@ Children:
     - Name: Text
       Type: BaseDataVariableType
       DataType: LocalizedText
-      Value: {"LocaleId":"en-US","Text":"组件"}
+      Value: {"LocaleId":"en-US","Text":"Component"}
     - Name: FontFamily
       Type: BaseDataVariableType
       DataType: Font

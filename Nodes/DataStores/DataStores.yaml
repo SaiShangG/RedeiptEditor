@@ -231,6 +231,120 @@ Children:
         - Name: Description
           Type: StoreColumn
           DataType: String
+        - Name: RecipeID
+          Type: StoreColumn
+          DataType: String
+    - Name: BatchProcessLog
+      Type: SQLiteStoreTable
+      Children:
+      - Class: Reference
+        Target: ns=8;i=12
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=15
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=21
+        Direction: Forward
+      - Class: Reference
+        Target: ns=8;i=20
+        Direction: Forward
+      - Name: Columns
+        Type: BaseObjectType
+        Children:
+        - Name: BatchID
+          Type: StoreColumn
+          DataType: Int16
+        - Name: BatchName
+          Type: StoreColumn
+          DataType: String
+        - Name: RecipeID
+          Type: StoreColumn
+          DataType: String
+        - Name: RecipeName
+          Type: StoreColumn
+          DataType: String
+        - Name: OperationName
+          Type: StoreColumn
+          DataType: String
+        - Name: PhaseName
+          Type: StoreColumn
+          DataType: String
+        - Name: TransitionTime
+          Type: StoreColumn
+          DataType: DateTime
+        - Name: SampleTime
+          Type: StoreColumn
+          DataType: DateTime
+        - Name: Valve
+          Type: StoreColumn
+          DataType: String
+        - Name: Pump
+          Type: StoreColumn
+          DataType: String
+        - Name: FixedSetPointEbl
+          Type: StoreColumn
+          DataType: String
+        - Name: FixedSetPointValue
+          Type: StoreColumn
+          DataType: String
+        - Name: ControllerEbl
+          Type: StoreColumn
+          DataType: String
+        - Name: ControllerSetPointValue
+          Type: StoreColumn
+          DataType: String
+        - Name: EC1Selected
+          Type: StoreColumn
+          DataType: Int32
+        - Name: EC2Selected
+          Type: StoreColumn
+          DataType: Int32
+        - Name: EC3Selected
+          Type: StoreColumn
+          DataType: Int32
+        - Name: LogicOperator1
+          Type: StoreColumn
+          DataType: Int32
+        - Name: LogicOperator2
+          Type: StoreColumn
+          DataType: Int32
+        - Name: EC1Operator
+          Type: StoreColumn
+          DataType: Boolean
+        - Name: EC2Operator
+          Type: StoreColumn
+          DataType: Boolean
+        - Name: EC3Operator
+          Type: StoreColumn
+          DataType: Boolean
+        - Name: EC1Enable
+          Type: StoreColumn
+          DataType: Boolean
+        - Name: EC2Enable
+          Type: StoreColumn
+          DataType: Boolean
+        - Name: EC3Enable
+          Type: StoreColumn
+          DataType: Boolean
+        - Name: RunningTimeHr
+          Type: StoreColumn
+          DataType: Int32
+        - Name: RunningTimeMin
+          Type: StoreColumn
+          DataType: Int32
+        - Name: RunningTimeSec
+          Type: StoreColumn
+          DataType: Int32
+        - Name: EC1SP
+          Type: StoreColumn
+          DataType: Float
+        - Name: EC2SP
+          Type: StoreColumn
+          DataType: Float
+        - Name: EC3SP
+          Type: StoreColumn
+          DataType: Float
   - Class: Reference
     Target: ns=9;i=30
     Direction: Forward
@@ -299,6 +413,30 @@ Children:
     Type: BaseDataVariableType
     DataType: String
     Value: "ReceiptEditorDB"
+  - Name: CreateBatchProcessTable
+    Type: NetLogic
+    Children:
+    - Class: Method
+      Name: GenerateColumns
+    - Class: Method
+      Name: Method1
+    - Name: MethodInvocation1
+      Type: MethodInvocation
+      Children:
+      - Name: ObjectPointer
+        Type: NodePointer
+        DataType: NodeId
+        Children:
+        - Name: Kind
+          Type: PropertyType
+          DataType: NodeId
+          Value: "/Types/ObjectTypes/BaseObjectType"
+      - Name: Method
+        Type: BaseDataVariableType
+        DataType: String
+      - Class: Reference
+        Target: ns=2;i=98
+        Direction: Forward
 - Name: BatchRecipeEditorAuditDB
   Id: g=afc89d5face378c91e1228ef603b1f73
   Type: SQLiteStore

@@ -5,6 +5,7 @@ using FTOptix.HMIProject;
 using FTOptix.NetLogic;
 using FTOptix.Report;
 using FTOptix.OPCUAClient;
+using FTOptix.EventLogger;
 #endregion
 
 public class RandomData : BaseNetLogic

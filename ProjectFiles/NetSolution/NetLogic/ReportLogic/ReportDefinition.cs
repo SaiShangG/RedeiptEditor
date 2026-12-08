@@ -38,11 +38,15 @@ namespace ReportBuilderRuntime
                     "Component width must be greater than 0 and at most 190 mm.");
                 Require(component.Height == null || double.IsFinite(component.Height.Value) && component.Height > 0 && component.Height <= 277,
                     "Component height must be greater than 0 and at most 277 mm.");
+                Require(double.IsFinite(component.SpacingBefore) && component.SpacingBefore >= 0 && component.SpacingBefore <= 100
+                    && double.IsFinite(component.SpacingAfter) && component.SpacingAfter >= 0 && component.SpacingAfter <= 100,
+                    "Spacing before and after must be 0-100 mm.");
                 if (component.Kind == ReportComponentKind.PageBreak)
                 {
                     Require(component.Region == ReportRegion.Sections, "Page breaks belong only to body sections.");
                     Require(component.Fields != null && component.Fields.Count == 0 && component.Table == null
                         && component.Width == null && component.Height == null
+                        && component.SpacingBefore == 0 && component.SpacingAfter == 0
                         && string.IsNullOrEmpty(component.TemplateKey) && string.IsNullOrEmpty(component.Contract),
                         "A page break cannot contain template fields or data bindings.");
                     continue;
@@ -50,11 +54,11 @@ namespace ReportBuilderRuntime
                 Require(!string.IsNullOrEmpty(component.TemplateKey) && !string.IsNullOrEmpty(component.Contract),
                     "The component has no template identity.");
                 Require(component.Fields != null && component.Fields.All(f => f != null), "Missing field definitions.");
-                Require(component.Fields.Select(f => f.FieldKey).Distinct(StringComparer.Ordinal).Count() == component.Fields.Count,
+                Require(component.Fields.Select(f => f.Path).Distinct(StringComparer.Ordinal).Count() == component.Fields.Count,
                     "Duplicate field identities.");
                 foreach (var field in component.Fields)
                 {
-                    Require(!string.IsNullOrEmpty(field.FieldKey) && Enum.IsDefined(field.Mode), "Invalid field identity or mode.");
+                    Require(!string.IsNullOrWhiteSpace(field.Path) && Enum.IsDefined(field.Mode), "Invalid field path or mode.");
                     Require(field.FontSize == null || double.IsFinite(field.FontSize.Value) && field.FontSize >= 6 && field.FontSize <= 36,
                         "Field font size must be 6-36 points.");
                     Require(field.ArrayIndex >= -1, "Array index must be -1 (scalar) or a nonnegative index.");
@@ -119,6 +123,8 @@ namespace ReportBuilderRuntime
         public string Contract { get; set; }
         public double? Width { get; set; }
         public double? Height { get; set; }
+        public double SpacingBefore { get; set; }
+        public double SpacingAfter { get; set; }
         public List<ReportFieldDefinition> Fields { get; set; } = new List<ReportFieldDefinition>();
         public ReportTableDefinition Table { get; set; }
     }
@@ -138,7 +144,6 @@ namespace ReportBuilderRuntime
 
     public sealed class ReportFieldDefinition
     {
-        public string FieldKey { get; set; }
         public string Path { get; set; }
         public ReportValueMode Mode { get; set; }
         public string Text { get; set; } = "";
@@ -167,7 +172,7 @@ namespace ReportBuilderRuntime
             bool valid = string.IsNullOrWhiteSpace(text)
                 || int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out value);
             ReportDefinition.Require(valid && value >= 1 && value <= 10000,
-                "\u6700\u5927\u8f93\u51fa\u884c\u6570\u5fc5\u987b\u662f 1~10000 \u7684\u6574\u6570\u3002 / Maximum output rows must be an integer from 1 to 10000. Input: '" + text + "'.");
+                "Maximum output rows must be an integer from 1 to 10000. Input: '" + text + "'.");
             return value;
         }
 
@@ -178,8 +183,7 @@ namespace ReportBuilderRuntime
                 return (rowCount, null);
             string order = Descending ? "DESC" : "ASC";
             return (MaxRows,
-                $"\u90e8\u5206\u6570\u636e\uff1a\u8868 {TableName} \u81f3\u5c11\u5339\u914d {rowCount} \u884c\uff0c\u4ec5\u5bfc\u51fa\u6309 {TimeColumn} {order} \u6392\u5e8f\u540e\u7684\u524d {MaxRows} \u884c\uff0c\u5176\u4f59\u8bb0\u5f55\u672a\u5305\u542b\u3002\n"
-                + $"Partial data: table '{TableName}' matched at least {rowCount} rows. Only the first {MaxRows} rows ordered by {TimeColumn} {order} were exported; remaining records are not included.");
+                $"Partial data: table '{TableName}' matched at least {rowCount} rows. Only the first {MaxRows} rows ordered by {TimeColumn} {order} were exported; remaining records are not included.");
         }
 
         internal string BuildQuery(IEnumerable<string> fields, int limit, bool latest)
@@ -220,6 +224,7 @@ namespace ReportBuilderRuntime
             WriteIndented = true,
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+            TypeInfoResolver = CreateFieldResolver(),
             Converters = { new JsonStringEnumConverter() }
         };
 
@@ -227,13 +232,28 @@ namespace ReportBuilderRuntime
 
         private static JsonSerializerOptions CreateContentOptions()
         {
-            var resolver = new DefaultJsonTypeInfoResolver();
+            var resolver = CreateFieldResolver();
             resolver.Modifiers.Add(typeInfo =>
             {
                 if (typeInfo.Type == typeof(ReportDefinition))
                     typeInfo.Properties.Single(property => property.Name == "revision").Get = _ => 0;
             });
             return new JsonSerializerOptions(Options) { TypeInfoResolver = resolver };
+        }
+
+        private static DefaultJsonTypeInfoResolver CreateFieldResolver()
+        {
+            var resolver = new DefaultJsonTypeInfoResolver();
+            resolver.Modifiers.Add(typeInfo =>
+            {
+                if (typeInfo.Type != typeof(ReportFieldDefinition))
+                    return;
+                var obsoleteIdentity = typeInfo.CreateJsonPropertyInfo(typeof(JsonElement), "fieldKey");
+                obsoleteIdentity.Set = (_, _) => { };
+                obsoleteIdentity.ShouldSerialize = (_, _) => false;
+                typeInfo.Properties.Add(obsoleteIdentity);
+            });
+            return resolver;
         }
 
         public static string ContentKey(ReportDefinition definition) => JsonSerializer.Serialize(definition, ContentOptions);

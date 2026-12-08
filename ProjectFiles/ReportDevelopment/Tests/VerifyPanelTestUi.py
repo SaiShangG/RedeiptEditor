@@ -171,12 +171,31 @@ assert methods.isdisjoint({"DiscardDraft", "AddComponent", "RemoveComponent", "M
 assert not re.search(r"\b(dirty|Snapshot|CommitField|CommitTable|CommitColumn|UpdateResult)\b", source)
 assert "private Guid jobId" not in source
 properties = child(child(inspector, "PropertiesScroll"), "Properties")
-for name in ("ComponentWidth", "ComponentHeight"):
+for name in ("ComponentWidth", "ComponentHeight", "ComponentSpacingBefore", "ComponentSpacingAfter"):
     row = child(properties, name + "Row")
     assert child(row, name)["Type"] == "TextBox" and name in required
     assert f'Value("{name}")' in source and f'SetText("{name}"' in source
+for suffix, chinese in (("Before", "\u6bb5\u524d\u95f4\u8ddd (mm)"), ("After", "\u6bb5\u540e\u95f4\u8ddd (mm)")):
+    name = "ComponentSpacing" + suffix
+    row = child(properties, name + "Row")
+    assert values(child(row, name))["Text"] == {"LocaleId": "en-US", "Text": "0"}
+    key = "ReportSpacing" + suffix
+    assert values(child(row, "Caption"))["Text"] == {"NamespaceIndex": 7, "TextId": key}
+    translation_index = dictionary["Body"].index(key)
+    assert dictionary["Body"][translation_index + 1:translation_index + 3] == ["Space " + suffix + " (mm)", chinese]
+    assert f'EditorRow("{name}Row").Visible = template' in source
 service_source = (code.parent / "ReportGenerationLogic.cs").read_text(encoding="utf-8-sig")
+assert 'panelSection.TopMargin += (float)component.SpacingBefore' in service_source
+assert 'tableSection.TopMargin += (float)component.SpacingBefore' in service_source
+assert 'MakeObject<PanelSection>("SpacingAfter_"' in service_source
+assert 'spacing.Height = (float)component.SpacingAfter' in service_source
+assert service_source.count('height + 2 + (float)(component.SpacingBefore + component.SpacingAfter)') == 2
+assert not re.search(r'(panelSection|tableSection)\.BottomMargin\s*\+?=', service_source)
 catalog_source = (code.parent / "ReportTemplateCatalog.cs").read_text(encoding="utf-8-sig")
+assert not any("FieldKey" in file.read_text(encoding="utf-8-sig") for file in code.parent.glob("*.cs"))
+assert 'LinkedOutput(item.Label)?.NodeId == output?.NodeId' in catalog_source
+assert 'origin = origin.Owner;' in catalog_source
+assert 'return origin.GetVariable(path);' in catalog_source
 assert 'OnSelection("DataSource", () => ChangeDatabaseBinding(true))' in source
 assert 'OnSelection("Table", () => ChangeDatabaseBinding(false))' in source
 assert 'SourceId = Selected("DataSource")' in source
@@ -196,4 +215,4 @@ assert "job.Definition = null;" in service_source and "job.Handler = null;" in s
 assert "jobs.Remove(completedJobs.Dequeue())" in service_source
 assert "TrimEditorJobs();" in source and 'job.State = "Unavailable"' in source
 assert all(path.startswith("PanelTest/ReportEditor/") for path in paths.values())
-print(f"PASS: {len(required)} controls; layout, bilingual source selector, source/query wiring, migration guards, UTC placeholders and task lifecycle guards; panel identity preserved.")
+print(f"PASS: {len(required)} controls; layout, bilingual source/spacing controls, spacing render wiring, source/query wiring, migration guards, UTC placeholders and task lifecycle guards; panel identity preserved.")

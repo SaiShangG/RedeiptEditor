@@ -11,6 +11,7 @@ using FTOptix.NetLogic;
 using FTOptix.Alarm;
 using FTOptix.OPCUAClient;
 using FTOptix.Core;
+using FTOptix.EventLogger;
 #endregion
 
 public class ScalarToBitArrayConverterLogic : BaseNetLogic

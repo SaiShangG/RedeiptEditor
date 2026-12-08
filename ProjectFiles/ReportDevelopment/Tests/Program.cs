@@ -19,11 +19,29 @@ try
             new ReportComponentDefinition
             {
                 TemplateKey = "project|g=test", Contract = "field-contract", TemplateName = "Header",
-                Fields = new List<ReportFieldDefinition> { new ReportFieldDefinition { FieldKey = "title", Mode = ReportValueMode.StaticText } }
+                Fields = new List<ReportFieldDefinition> { new ReportFieldDefinition { Path = "Rectangle1/Label1", Mode = ReportValueMode.StaticText } }
             }
         }
     };
     definition.ValidateShape();
+    var pathDefinition = ReportJson.Clone(definition);
+    pathDefinition.Components[0].Fields.Add(new ReportFieldDefinition { Path = "Rectangle2/Label1" });
+    pathDefinition.ValidateShape();
+    Check(true, "Same-named labels in different containers have distinct path identities");
+    pathDefinition.Components[0].Fields[1].Path = "Rectangle1/Label1";
+    ExpectFailure(pathDefinition.ValidateShape, "Duplicate relative Label paths are rejected");
+    pathDefinition.Components[0].Fields[1].Path = " ";
+    ExpectFailure(pathDefinition.ValidateShape, "Empty relative Label paths are rejected");
+    var legacyFieldJson = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(definition, ReportJson.Options));
+    legacyFieldJson["components"][0]["fields"][0]["fieldKey"] = "obsolete-manual-key";
+    var pathOnly = ReportJson.Read(legacyFieldJson.ToJsonString());
+    pathOnly.ValidateShape();
+    Check(pathOnly.Components[0].Fields[0].Path == "Rectangle1/Label1"
+        && !JsonSerializer.Serialize(pathOnly, ReportJson.Options).Contains("fieldKey"),
+        "Obsolete JSON FieldKey values are ignored and are not written again");
+    legacyFieldJson["components"][0]["fields"][0]["unknownFieldOption"] = true;
+    ExpectFailure(() => ReportJson.Read(legacyFieldJson.ToJsonString()),
+        "Discarding the obsolete key does not relax validation of other unknown field members");
     var contentDefinition = ReportJson.Clone(definition);
     contentDefinition.Revision = 7;
     var normalizedContent = ReportJson.Clone(contentDefinition);
@@ -79,6 +97,40 @@ try
     sized.Components[0].Height = 277;
     sized.ValidateShape();
     Check(true, "Maximum component dimensions are accepted");
+    var spaced = ReportJson.Clone(definition);
+    Check(spaced.Components[0].SpacingBefore == 0 && spaced.Components[0].SpacingAfter == 0,
+        "Existing components default to no additional spacing");
+    string unspacedContent = ReportJson.ContentKey(spaced);
+    spaced.Components[0].SpacingBefore = 2.5;
+    spaced.Components[0].SpacingAfter = 5;
+    spaced.ValidateShape();
+    var spacedClone = ReportJson.Clone(spaced);
+    Check(spacedClone.Components[0].SpacingBefore == 2.5 && spacedClone.Components[0].SpacingAfter == 5,
+        "Independent before and after spacing survives JSON round-trip");
+    var spacingRepository = new ReportDefinitionRepository(Path.Combine(temporary, "spacing"));
+    spacingRepository.Save(spaced);
+    var reopenedSpacing = spacingRepository.LoadAll((_, error) => throw error).Single();
+    Check(reopenedSpacing.Components[0].SpacingBefore == 2.5 && reopenedSpacing.Components[0].SpacingAfter == 5,
+        "Spacing settings survive repository save and reopen");
+    Check(ReportJson.ContentKey(spaced) != unspacedContent, "Spacing edits mark the report as changed");
+    var legacySpacing = ReportJson.Read(JsonSerializer.Serialize(definition, ReportJson.Options)
+        .Replace("\"spacingBefore\": 0,", "").Replace("\"spacingAfter\": 0,", ""));
+    legacySpacing.ValidateShape();
+    Check(legacySpacing.Components[0].SpacingBefore == 0 && legacySpacing.Components[0].SpacingAfter == 0,
+        "Saved definitions without spacing members remain compatible");
+    foreach (double invalidSpacing in new[] { -1.0, 100.1, double.NaN, double.PositiveInfinity })
+    {
+        spaced.Components[0].SpacingBefore = invalidSpacing;
+        spaced.Components[0].SpacingAfter = 0;
+        ExpectFailure(spaced.ValidateShape, "Invalid before spacing is rejected");
+        spaced.Components[0].SpacingBefore = 0;
+        spaced.Components[0].SpacingAfter = invalidSpacing;
+        ExpectFailure(spaced.ValidateShape, "Invalid after spacing is rejected");
+    }
+    spaced.Components[0].SpacingBefore = 100;
+    spaced.Components[0].SpacingAfter = 100;
+    spaced.ValidateShape();
+    Check(true, "Spacing boundaries are accepted");
     Check(ReportLayout.ResolveAxis(46, 23, 0, 0, 0) == (0, 23), "Left cell stays at the requested section origin");
     Check(ReportLayout.ResolveAxis(46, 23, 0, 0, 1) == (23, 23), "Right cell uses the requested 46 mm width, not the page width");
     Check(ReportLayout.ResolveAxis(46, 46, 0, 0, 3) == (0, 46), "Stretched header is fixed to the requested width");
@@ -170,9 +222,9 @@ try
     Check(limited.Count == 51, "The 52nd probe row is not exported when the limit is 51");
     Check(limited.Warning.Contains("ReportBuilder") && limited.Warning.Contains("at least 52")
         && limited.Warning.Contains("first 51") && limited.Warning.Contains("Timestamp DESC")
-        && limited.Warning.Contains("\u90e8\u5206\u6570\u636e") && limited.Warning.Contains("Partial data")
+        && limited.Warning.All(character => character < 128) && limited.Warning.Contains("Partial data")
         && limited.Warning.Contains("remaining records are not included"),
-        "Truncation explicitly reports partial data, table, ordering, output count and excluded records");
+        "English-only truncation feedback reports partial data, table, ordering, output count and excluded records");
     string descendingQuery = rowLimit.BuildQuery(new[] { "Timestamp", "Pressure" }, rowLimit.MaxRows + 1, false);
     Check(descendingQuery == "SELECT \"Timestamp\", \"Pressure\" FROM \"ReportBuilder\" ORDER BY \"Timestamp\" DESC LIMIT 52",
         "The actual table query sorts newest first before fetching 51 rows plus one overflow probe");
@@ -240,7 +292,7 @@ try
     pageBreak.Region = ReportRegion.Header;
     ExpectFailure(pagination.ValidateShape, "Header and footer cannot contain page breaks");
     pageBreak.Region = ReportRegion.Sections;
-    pageBreak.Fields.Add(new ReportFieldDefinition { FieldKey = "not-a-page-break-field" });
+    pageBreak.Fields.Add(new ReportFieldDefinition { Path = "not-a-page-break-field" });
     ExpectFailure(pagination.ValidateShape, "Page breaks reject ordinary fields");
     pageBreak.Fields.Clear();
     pageBreak.Table = new ReportTableDefinition { TableName = "Data" };
@@ -252,6 +304,12 @@ try
     pageBreak.Height = 59;
     ExpectFailure(pagination.ValidateShape, "Page breaks reject component heights");
     pageBreak.Height = null;
+    pageBreak.SpacingBefore = 5;
+    ExpectFailure(pagination.ValidateShape, "Page breaks reject before spacing");
+    pageBreak.SpacingBefore = 0;
+    pageBreak.SpacingAfter = 5;
+    ExpectFailure(pagination.ValidateShape, "Page breaks reject after spacing");
+    pageBreak.SpacingAfter = 0;
     var lockFile = Path.Combine(temporary, next.ReportId.ToString("N") + ".json.lock");
     using (var heldLock = new FileStream(lockFile, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
     {
@@ -265,7 +323,6 @@ try
     ExpectFailure(() => ReportFieldDescriptor.ParseAllowedModes("StaticText,Unknown"), "Unknown allowed modes are rejected");
     var descriptor = new ReportFieldDescriptor
     {
-        FieldKey = "existing-key",
         Path = "Rectangle1/Label1",
         ParameterPath = "Label1",
         EditorName = "System title",
@@ -284,7 +341,8 @@ try
     var secondInstance = descriptor.CreateDefinition();
     firstInstance.Text = "Changed instance";
     Check(secondInstance.Text == descriptor.Text, "Parameter definitions are instance-independent");
-    Check(firstInstance.FieldKey == "existing-key" && firstInstance.Path == "Rectangle1/Label1", "Existing field identity and Label path are preserved");
+    Check(firstInstance.Path == "Rectangle1/Label1", "Label relative paths identify fields without a separate key");
+    Check(!JsonSerializer.Serialize(firstInstance, ReportJson.Options).Contains("fieldKey"), "New field definitions do not persist FieldKey");
     Check(!JsonSerializer.Serialize(firstInstance, ReportJson.Options).Contains("outputText"), "Derived output is not persisted as an editable setting");
     descriptor.ExpectedDataType = "BaseDataType";
     descriptor.ValidateValue(0);
