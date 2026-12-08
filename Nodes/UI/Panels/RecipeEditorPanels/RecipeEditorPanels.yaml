@@ -1499,7 +1499,7 @@ Children:
                       Type: BaseDataVariableType
                       DataType: LocalizedText
                       ModellingRule: Optional
-                      Value: {"LocaleId":"en-US","Text":"UI Configurator"}
+                      Value: {"LocaleId":"en-US","Text":"Batch Report"}
                     - Name: ImagePath
                       Type: BaseDataVariableType
                       DataType: ResourceUri
