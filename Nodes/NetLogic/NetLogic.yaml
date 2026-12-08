@@ -118,6 +118,22 @@ Children:
       ValueRank: OneDimension
       ArrayDimensions: [0]
       Value: [{"TypeId":{"Id":296},"Body":{"Name":"newName","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"dialogNodeId","DataType":{"Id":17},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}}]
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "7d4cc5d6a75d079d0a5aec4471f909f4",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: RecipeDatabaseTreeLoader
   Type: NetLogic
   Children:
@@ -139,6 +155,22 @@ Children:
     Name: Save
   - Class: Method
     Name: Export_LoadSelectedPhaseToUdtTemplateBuffer
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "09a1b7ced40252e8fcb27ada49e6fc95",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: AddDialog
   Id: g=0f49e0cfd1cd305ad7c425a47802d960
   Type: NetLogic
@@ -165,6 +197,22 @@ Children:
       ValueRank: OneDimension
       ArrayDimensions: [0]
       Value: [{"TypeId":{"Id":296},"Body":{"Name":"type","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}}]
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "dad154577d7aa03a51273d1a7e888daf",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: EventsDispatcher
   Type: NetLogic
   Children:
@@ -178,6 +226,22 @@ Children:
       ValueRank: OneDimension
       ArrayDimensions: [0]
       Value: [{"TypeId":{"Id":296},"Body":{"Name":"sourceName","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"sourceNode","DataType":{"Id":17},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"clientUserId","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"status","DataType":{"Id":1},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"messageText","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}}]
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "068518fa991d0a2b120b465211eb801d",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: BatchEditorLogic
   Id: g=35542e9e1777bd4aaebf445fc87c35be
   Type: NetLogic
@@ -220,6 +284,22 @@ Children:
       Value: [{"TypeId":{"Id":296},"Body":{"Name":"commaSeparatedDisplayNames","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}}]
   - Class: Method
     Name: OpenRecipeEditorForSelectedBatch
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "f3eb95634358eb36df2a5111f01e3c8f",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: BatchRecipeAuditEventManager
   Id: g=1874eba8ba84da75f18cb910d6cd3006
   Type: NetLogic
@@ -244,6 +324,22 @@ Children:
       ValueRank: OneDimension
       ArrayDimensions: [0]
       Value: [{"TypeId":{"Id":296},"Body":{"Name":"searchText","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"auditGridNodeId","DataType":{"Id":17},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}}]
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "56f225b1efd841690705739f1400a8ea",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: GeneratePhaseTemplateUIFromJson
   Type: NetLogic
   Children:
@@ -253,6 +349,22 @@ Children:
     Type: BehaviourStartPriorityVariableType
     DataType: Byte
     Value: 180
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "c38a83d5aff205927ca216340e0b0e80",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: BatchInforToPLC
   Id: g=3219d21239698653cb853c177d306833
   Type: NetLogic
@@ -314,6 +426,22 @@ Children:
       Value: [{"TypeId":{"Id":296},"Body":{"Name":"targetOperationIndex","DataType":{"Id":6},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"targetPhaseIndex","DataType":{"Id":6},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}}]
   - Class: Method
     Name: AbortBatchAndClearData
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "64fd8ba8df9a0eb3af7a2c54e2e3e65e",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: DeletePanelGeneralLogic
   Id: g=ae87e35871563e13d7977ee326beadfd
   Type: NetLogic
@@ -330,11 +458,43 @@ Children:
       Value: [{"TypeId":{"Id":296},"Body":{"Name":"actionObjectNodeId","DataType":{"Id":17},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"actionMethodName","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}},{"TypeId":{"Id":296},"Body":{"Name":"actionArg","DataType":{"Id":12},"ValueRank":-1,"ArrayDimensions":[],"Description":{"NamespaceIndex":-1,"LocaleId":"","Text":""}}}]
   - Class: Method
     Name: ConfirmDeleteAction
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "1185ff07b2bf028486cf9a1013bddb43",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: SystemDataClockLogic
   Type: NetLogic
   Children:
   - Class: Method
     Name: RefreshNow
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "769e01dad109b003452fdf095fd328cc",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: PhaseConfigurator
   Type: NetLogic
   Children:
@@ -355,4 +515,20 @@ Children:
   - Name: TagNodes
     Type: BaseDataVariableType
     DataType: NodeId
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "98f2302b2f347b6b54cd22fb371fd8e1",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - File: ReportLogic/ReportLogic.yaml

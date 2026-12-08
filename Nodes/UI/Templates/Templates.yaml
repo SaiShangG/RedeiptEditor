@@ -3,3 +3,19 @@ Type: FolderType
 Children:
 - File: PhaseTemplate/PhaseTemplate.yaml
 - File: OperationTemplate/OperationTemplate.yaml
+- Name: ns=4;LibraryReference
+  Type: ObjectLibraryReference
+  DataType: ObjectLibraryReferenceDataType
+  Value: 
+   {
+    "TypeId": {
+     "Id": 72,
+     "Namespace": 4
+    },
+    "Body": {
+     "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+     "objectGuid": "9847805c131bd492cfb7d64bf23a8bae",
+     "objectVersion": 1,
+     "highestIgnoredVersion": 0
+    }
+   }

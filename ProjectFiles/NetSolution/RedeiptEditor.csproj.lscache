@@ -70,17 +70,11 @@ obj/Debug/
  .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
  RedeiptEditor.AssemblyInfo.cs
 Private/
- BatchRecipeEditorAuditDB.cs
  CustomUserType.cs
- DB.cs
  DiscardedInfo.cs
  Gauge.cs
  LineChart.cs
- PhaseAuditDB.cs
- PhaseParametersDB.cs
  Pie.cs
- ReceiptDB.cs
- ReportBuilder.cs
  TypeConstants.cs
  UITypeDefinitions.cs
 AddDialog.cs

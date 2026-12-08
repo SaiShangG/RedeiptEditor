@@ -3,3 +3,19 @@ Type: FolderType
 Children:
 - File: RecipeEditorPanels/RecipeEditorPanels.yaml
 - File: OperationPanels/OperationPanels.yaml
+- Name: ns=4;LibraryReference
+  Type: ObjectLibraryReference
+  DataType: ObjectLibraryReferenceDataType
+  Value: 
+   {
+    "TypeId": {
+     "Id": 72,
+     "Namespace": 4
+    },
+    "Body": {
+     "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+     "objectGuid": "da69ffdd7411aeb39aff612b91cdbffc",
+     "objectVersion": 1,
+     "highestIgnoredVersion": 0
+    }
+   }

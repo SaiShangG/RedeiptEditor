@@ -14031,3 +14031,19 @@ Children:
   - Name: IsRecipeRunning
     Type: BaseDataVariableType
     DataType: Boolean
+- Name: ns=4;LibraryReference
+  Type: ObjectLibraryReference
+  DataType: ObjectLibraryReferenceDataType
+  Value: 
+   {
+    "TypeId": {
+     "Id": 72,
+     "Namespace": 4
+    },
+    "Body": {
+     "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+     "objectGuid": "9a4b6b26c928f8173f68f69d5e782b55",
+     "objectVersion": 1,
+     "highestIgnoredVersion": 0
+    }
+   }

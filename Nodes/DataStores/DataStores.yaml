@@ -437,6 +437,22 @@ Children:
       - Class: Reference
         Target: ns=2;i=98
         Direction: Forward
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "04c630b7b4d0a3cba1babe0960621f27",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: BatchRecipeEditorAuditDB
   Id: g=afc89d5face378c91e1228ef603b1f73
   Type: SQLiteStore
@@ -557,6 +573,22 @@ Children:
     Type: BaseDataVariableType
     DataType: String
     Value: "BatchRecipeEditorAuditDB"
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "e62cf73777e0d42aaa32f13ce7b6bf00",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: PhaseParametersDB
   Id: g=4359bf8b45381657e5efcb7f645bf44b
   Type: SQLiteStore
@@ -741,6 +773,22 @@ Children:
       Value: 180
     - Class: Method
       Name: GenerateColumns
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "831240a6b0ba312986f29b6ba53d019f",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: PhaseAuditDB
   Id: g=28358099b9feb67c101302fc470c3d18
   Type: SQLiteStore
@@ -808,6 +856,22 @@ Children:
   - Class: Reference
     Target: ns=8;i=59
     Direction: Forward
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "fd26a65bb937d76ab0a445010c9da066",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
 - Name: DB
   Id: g=9699a5522d68fe486a1862664368dcb6
   Type: SQLiteStore
@@ -1064,3 +1128,19 @@ Children:
   - Name: InMemory
     Type: BaseDataVariableType
     DataType: Boolean
+  - Name: ns=4;LibraryReference
+    Type: ObjectLibraryReference
+    DataType: ObjectLibraryReferenceDataType
+    Value: 
+     {
+      "TypeId": {
+       "Id": 72,
+       "Namespace": 4
+      },
+      "Body": {
+       "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+       "objectGuid": "d03e24431d3e2dad7cae3a5f7d615dbb",
+       "objectVersion": 1,
+       "highestIgnoredVersion": 0
+      }
+     }
