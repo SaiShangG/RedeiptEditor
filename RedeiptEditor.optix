@@ -7,7 +7,7 @@ Project:
  Company: ''
  Copyright: ''
  FormatVersion: 1
- ProductVersion: 1.7
+ ProductVersion: 1.8
  CoreVersion: 5.0
  Dependencies:
   2:
@@ -17,11 +17,11 @@ Project:
   3:
    Uri: 'urn:FTOptix:UI'
    Module: FTOptix.UI
-   Version: 21.2
+   Version: 22.0
   4:
    Uri: 'urn:FTOptix:HMIProject'
    Module: FTOptix.HMIProject
-   Version: 9.0
+   Version: 11.0
   5:
    Uri: 'urn:FTOptix:NativeUI'
    Module: FTOptix.NativeUI
@@ -29,7 +29,7 @@ Project:
   6:
    Uri: 'urn:FTOptix:Retentivity'
    Module: FTOptix.Retentivity
-   Version: 1.0
+   Version: 2.0
   8:
    Uri: 'urn:FTOptix:Store'
    Module: FTOptix.Store
@@ -49,7 +49,7 @@ Project:
   12:
    Uri: 'urn:FTOptix:UI:Net'
    Module: FTOptix.UI.Net
-   Version: 21.2
+   Version: 22.0
   13:
    Uri: 'urn:FTOptix:Store:Net'
    Module: FTOptix.Store.Net
@@ -57,11 +57,11 @@ Project:
   14:
    Uri: 'urn:FTOptix:Retentivity:Net'
    Module: FTOptix.Retentivity.Net
-   Version: 1.0
+   Version: 1.1
   15:
    Uri: 'urn:FTOptix:HMIProject:Net'
    Module: FTOptix.HMIProject.Net
-   Version: 5.0
+   Version: 6.0
   16:
    Uri: 'urn:FTOptix:NativeUI:Net'
    Module: FTOptix.NativeUI.Net
@@ -85,7 +85,7 @@ Project:
   23:
    Uri: 'urn:FTOptix:CommunicationDriver'
    Module: FTOptix.CommunicationDriver
-   Version: 3.0
+   Version: 4.0
   24:
    Uri: 'urn:FTOptix:CommunicationDriver:Net'
    Module: FTOptix.CommunicationDriver.Net
@@ -101,29 +101,29 @@ Project:
   27:
    Uri: 'urn:FTOptix:Report'
    Module: FTOptix.Report
-   Version: 4.1
+   Version: 4.2
   28:
    Uri: 'urn:FTOptix:Report:Net'
    Module: FTOptix.Report.Net
-   Version: 2.5
+   Version: 2.6
   29:
    Uri: 'urn:FTOptix:EventLogger'
    Module: FTOptix.EventLogger
-   Version: 2.0
+   Version: 2.1
   30:
    Uri: 'urn:FTOptix:EventLogger:Net'
    Module: FTOptix.EventLogger.Net
    Version: 1.0
  Statistics:
-  TotalNodeCount: 22369
-  Objects: 3773
+  TotalNodeCount: 22370
+  Objects: 3774
   ObjectTypes: 94
   Variables: 18360
   VariableTypes: 11
   DataTypes: 22
   Methods: 109
-  References: 293
+  References: 297
   ReferenceTypes: 0
-  Files: 67
+  Files: 68
  Nodes:
  - File: Nodes/RedeiptEditor.yaml
