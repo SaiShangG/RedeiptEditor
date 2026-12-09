@@ -7,6 +7,16 @@
 !Nodes/
 !ProjectFiles/
 !DesignTimeNodes/
+!/Document/
+/Document/*
+!/Document/OptixMigrationJournal.md
+!/.github/
+/.github/*
+!/.github/skills/
+/.github/skills/*
+!/.github/skills/optix-project-migration/
+/.github/skills/optix-project-migration/*
+!/.github/skills/optix-project-migration/SKILL.md
 ProjectFiles/NetSolution/*.vs
 ProjectFiles/NetSolution/bin
 ProjectFiles/NetSolution/obj

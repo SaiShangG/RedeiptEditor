@@ -1,0 +1,131 @@
+# RedeiptEditor → SemiAutomatedTFF 迁移与验收日志
+
+**截至 2026-12-09 14:46：**第 10 批 Operation 模板及 Dashboard 模型已由用户确认设计时验收通过，目标 `main` 已本地提交。完整编辑器、运行时业务及 PLC 联调均未验收。
+
+本日志记发生过的事，包括失败和撤回；[迁移 Skill](../.github/skills/optix-project-migration/SKILL.md) 记以后如何操作。以下时间为本地时间，同一天的批次按执行顺序排列。
+
+## 范围和验收口径
+
+- 源：`RedeiptEditor`；目标：`D:\Work\2027\Cytiva\SemiAutomatedTFF`。两个工程的 Studio 版本均为 `1.8.0.555-Stable`。最初核对的源、目标 Git 基线分别为 `2262c83`、`e2d2e65`；基线号不表示后续未提交改动已包含在该提交中。
+- 最终目标是**保真迁入源工程全部现有功能**，不新增功能。目标 `main` 原功能保留，旧五套配方与新 `Receipt → Operation → Phase` 并存，不按名称合库。源编辑器没有电子签名，不新增签名，也不改目标签名流程。
+- 本轮设备边界：保留 Driver1，Driver2 只做离线映射。未部署、未启动 Runtime、未连接 PLC。日志不保留凭据、设备地址或生产数据。
+- **静态通过**指文件、节点、数据或引用已比对；**构建通过**指 C# 编译成功；**原生导出通过**指 Studio 成功加载并输出应用；**人工设计时通过**只记用户确认的批次。前三项不能代替主工程重开，更不能代替运行时验收。
+
+## 01 · 目标盘点与并存决策（2026-12-09，只读）
+
+目标已包含主窗口、登录与签名、PLC 通讯、批次记录、审计和五个原配方 Schema。核对了每个 Schema 的 `TargetNode` 与 `Store`：
+
+| Schema | 目标模型 `Model/Recipe/…` | 原 Store |
+|---|---|---|
+| `LegacyRecipeSchema1` | `CIP` | `RecipeOperation1` |
+| `LegacyRecipeSchema2` | `Equilibration` | `RecipeOperation2` |
+| `LegacyRecipeSchema3` | `Batch` | `RecipeOperation3` |
+| `LegacyRecipeSchema4` | `General` | `RecipeOperation4` |
+| `LegacyRecipeSchema5` | `NWP` | `RecipeOperation5` |
+
+**冲突检查：**两边均有 `MainWindow`、`NativePresentationEngine`；五个同名登录/日期时间 C# 文件即使忽略换行也不完全相同。源 `ReceiptDB` 节点的物理文件名为 `ReceiptEditorDB`。决定保留目标实现，逐项核对迁入依赖。本步未改工程，也未读取运行数据库。
+
+## 02 · Driver2 离线映射及切换至 main（2026-12-09）
+
+- 确认用户创建的 `RAEtherNet_IPDriver2/RAEtherNet_IPStation1` 已落盘。先在独立工作树映射，后按用户要求把已验证的修改转到目标 `main`；两份映射文件逐字节一致。此后不再以该工作树作为交付位置。
+- **静态验证：**`OperationToPLC` 的 `Operation → OP`（不是 `OP2`）、`Phases → Phases`、`Batch → Batch`、`OperationHandshake → OperationHandshake` 均解析到 Driver2。源节点中 28 条显式控制器标签路径均有同名目标路径。
+- **边界：**路径匹配不等于控制器在线、握手正确或写入获准。人工复查只看四个 NodeId 的设计值，不触发控制命令。
+
+## 03 · 简化草稿试作与撤回（2026-12-09，已撤回）
+
+曾建立简化草稿 UI、独立保存及权限逻辑、裁剪后的三个 Store 和本地缓冲。试作中核对过 5 张表的列及 24 个缓冲叶节点，C# 构建为 0 错误、27 警告。**这些结果仅属于已撤回的实现。**
+
+用户明确要求只迁原有功能后，删除自建界面、脚本、裁剪定义和对应挂载项；未把草稿限制、签名要求或替代保存流程作为迁移成果。核对目标旧 UI、配方、驱动及安全配置未被替换。
+
+## 04 · 原始资源、Phase 模型及持久化异常（2026-12-09）
+
+- 原样迁入 80 个资源：`Echarts` 7、`Graphics` 13、`Images` 56、`PhaseConfiguratorTool` 3、`PhaseConfigure` 1。无覆盖，逐文件 SHA-256 相同。
+- 对照源/目标的 VariableType 和 DataType：Driver2 的 `UDT_Phase.PP` 使用 `UDT_PhaseParameters1`。核对 Phase、参数、结束条件三个结构的有序字段；原版 `PhaseData` 仅调整四处驱动路径和两处类型名，反向替换后与源文件字节一致。
+- **异常与处理：**用户打开目标后看不到界面。完整编辑器页面当时本就没有迁入；另外，之前确实落盘的 `UIData` 包含项和 `PhaseData` 后来不在目标磁盘上。消失原因未证实。确认目标工程已保存并关闭后，在下一批恢复。不把资源存在或一次文件比对当作 Studio 重开通过。
+
+## 05 · 基础模型、Store、三个 Phase 组件及 FilterType 修复（2026-12-09）
+
+| 阶段 | 迁入或验证 | 结果与边界 |
+|---|---|---|
+| 原版节点 | 恢复 `PhaseData`；挂入 `TreeListData`、`AuditData`、`FilterData`、`PhaseData`、`SystemData`、`PhaseConfigurator`、`UIConfigurator` 七组模型。迁入 `PanelPhaseParameters`、`PanelPhaseParametersValve`、`PanelPhaseParametersPump`。 | 能从工程根追溯这些文件；它们不是首页编辑器入口。 |
+| 数据定义 | 迁入 `BatchRecipeEditorAuditDB`、`PhaseParametersDB`、`PhaseAuditDB`、`DB`、`ReportBuilder` 五个原版 Store 及 `GeneratePhaseColumns.cs`。 | 未复制历史数据、未调用建列方法。C# 构建 0 错误、27 警告。 |
+| 首次打开 | 初查 133 个 YAML 文件可达；首次隔离导出记录 `Opening project canceled`。用户在目标主工程得到 `Supertype of data type '-1.FilterType' is not primitive`，无法打开。 | **文件可达不等于类型可解析。** 四处变量使用 `FilterType`，但源枚举目录漏挂。 |
+| 修复和复验 | 补齐 `Model/UIData/Type/Filter` 中五个原版枚举，保留 GUID、成员和值；仅五处项目命名空间 `7 → 38`。 | 135 个 YAML 可达，四处使用解析到唯一枚举；已检查迁入变量对源自定义类型的引用。修复副本的 Studio 原生日志确认导出成功且有可执行产物；包装器终态未取得。 |
+
+人工复核步骤：打开目标主工程 → 核对 `FilterData/FilterContext/BatchFilterContext/FilterContext` 的类型是 `FilterType`、值是 `1`（Batch）→ 打开三个 Phase 组件 → 核对五个 Store、五套旧配方及四条 Driver2 引用 → 关闭重开。同名的 `FilterData/FilterData/FilterType` 是原版字符串 `State`，不是要改的枚举变量。
+
+## 06 · 筛选子页面和列表组件（2026-12-09，人工设计时已验收）
+
+- **变更：**在 `UI/Widgets` 迁入 `Header`、`LeftContainer`、`TitlleValue`（源拼写）、`SearchState`、`SearchName`、`SearchByDate` 六项；在 `Components` 迁入三个 `*ListItem`、`ButtonWithIcon`、`IconLabelValue`、`OperationPhaseCard`、`IconTitleWithSubtitle`、`TitleWithSubtitle`、`Search`、`NewCheckBox`、`LabelValueHorizontal` 共十一项。同步原版 `GenerateCheckbox.cs`。
+- **验证：**17 个图形类型、904 个节点条目和 8 条资源路径已比对；C# 构建 0 错误、27 警告。Studio 隔离副本原生日志确认导出成功且有可执行产物，未取得包装器最终退出码。
+- **人工清单：**打开三个筛选子页面；核对 `SearchState` 的 `CheckboxContainer`、`GenerateCheckbox` 和 `NewCheckBox/Checkbox1`；打开三个列表项及卡片查看图标；核对 `SearchedString`、`DateFrom`、`DateTo` 的目标路径；检查五套旧配方及关闭重开。
+- **反馈：**2026-12-09 13:28 用户回复“已验收”。记为本批设计时通过，不扩展为运行时动态复选框、完整筛选对话框、批次查询或 PLC 验收。
+
+## 07 · 报表模板、样式与采样模型（2026-12-09，人工设计时已验收）
+
+- **变更：**目标 `Reports/BatchReport` 原样保留。迁入侧改名 `RecipeEditorBatchReport`，与 `ReportBuilderStyle`、`ReportTemplates`、`StyleSheet2` 一起迁入；补齐 `Model/ReportBuilder` 和 `Loggers/ReportBuilder`，指向先前已迁入的 `DataStores/ReportBuilder`。
+- **验证：**六份定义、2,764 个节点条目、10 个显式 ID 已比对。工程根可达，原目标定义未被替换。`Pressure`、`Temp` 的模型、记录器、表列均为 `Int32`。Studio 1.8.0.555 隔离副本原生日志确认导出成功并有可执行产物；未取得包装器最终退出码。
+- **已知基线差异：**[流路图测试](../ProjectFiles/ReportDevelopment/Tests/VerifyFlowPathTemplate.py)期待 15 个直接矩形，源和目标均为 3 个；[页眉参数测试](../ProjectFiles/ReportDevelopment/Tests/VerifyHeaderParameters.py)的 `EditorName` 断言也在两边同处失败。两项均**未通过**；没有为迎合测试改动原模板。
+
+用户反馈“已验收通过”。以下是当时的设计时清单；用户按批确认，未分别回报各项结果。不含运行、采样或 PDF 生成：
+
+- [ ] `Reports` 下原 `BatchReport` 与迁入的 `RecipeEditorBatchReport` 均能打开。
+- [ ] `ReportTemplates` 的 Header 有 `HeaderT3`、`HeaderT4`；Sections 有 `FlowPathSection`、`ProcessDataTable`、`SectionTemplate1`；Footer 有 `StandardFooter`。
+- [ ] 迁入报表引用目标内的 `Reports/ReportBuilderStyle`；旧报表仍使用原配置。
+- [ ] `Model/ReportBuilder/ReportBuilder` 下 `Pressure=32`、`Temp=56`，均为 `Int32` 设计初值。
+- [ ] `Loggers/ReportBuilder` 指向 `DataStores/ReportBuilder`，两个采样变量链接上述模型，不是 PLC。
+- [ ] 无修改关闭重开后，两个报表、模板仍在，本次打开无新增加载错误。
+
+## 08 · 完整配方库与报表编辑器（2026-12-09，人工设计时已验收）
+
+- **变更：**迁入完整 `DataStores/ReceiptDB`，未复制数据；报表编辑器 `PanelTest`、动态行类型 `ReportComponentRow`、`NetLogic/ReportLogic/ReportGenerationLogic` 已挂入工程树。未增加首页入口，未覆盖原报表或登录。报表服务有运行时启动逻辑，本批没有执行。
+- **失败与修复：**直接引入 `BatchProcessDataLog` 的整条 C# 依赖链，首次构建在 `PhaseManager` 遇到 6 个未解析的 UI 类型。核对建表调用只依赖列类型映射后，撤回该批次临时引入的记录器、登录及树编辑依赖，仅将源映射方法和字段集合原样抽到内部 `BatchProcessLogColumnTypes`，调整建表脚本调用。没有伪造类型、删建表方法或启用采集。后续迁回记录器时应复用同一映射。
+- **自动验证：**四份节点子树、九份 C# 文件按映射比对；核对根包含链、显式 GUID、库文件名不冲突及服务引用。五张表为 `Receipts`、`Operations`、`Phases`、`Batches`、`BatchProcessLog`。C# 构建 0 错误、27 警告。Studio 1.8.0.555 原生日志于 13:48:17 记录隔离副本导出成功，产物存在，随后正常关闭。此结果不证明数据库写入或报表生成正确。
+
+人工清单（只用 Studio 设计模式）：
+
+- [ ] 打开目标主工程。`DataStores/ReceiptDB` 的 `Filename` 为 `ReceiptEditorDB`，上述五表存在；能看到 `CreateBatchProcessTable`，不调用其方法。
+- [ ] `UI/Panels/RecipeEditorPanels` 能打开 `PanelTest` 和 `ReportComponentRow`；`PanelTest` 含 `ReportEditor` 和 `ReportBuilderEditorLogic`。无需在首页寻找入口。
+- [ ] `NetLogic/ReportLogic/ReportGenerationLogic` 的 `DataSources` 依次为 `BatchRecipeEditorAuditDB`、`PhaseAuditDB`、`PhaseParametersDB`、`ReceiptDB`；模板、样式和模型指向第 07 批的定义。
+- [ ] 原目标的 `Reports/BatchReport` 和五套旧配方仍可查看。无修改关闭并重开，以上节点仍在且无新加载错误。
+
+未启动 Runtime、生成 PDF、执行建表、部署或连接 PLC。本批不是完整 `Receipt → Operation → Phase` 编辑器的业务验收。
+
+2026-12-09 13:58 用户反馈“验收通过”，对应上述第 08 批设计时清单，未单独反馈逐项结果。
+
+## 09 · Phase 参数与结束条件模板（2026-12-09，人工设计时已验收）
+
+已定位第 08 批首次编译报缺的六个类型：源 `Private/UITypeDefinitions.cs` 有六个包装类，原工程 `PhaseParaTemplateUnit` 定义其中五个图形类型，子目录 `EndConditionUnit` 定义 `PanelEndConditionsOperator`。用户确认目标工程已关闭。按源命名空间 URI 映射迁入八个原版类型（含其中五个报缺类型及三个配套类型），不迁入运行时管理器，不改首页。
+
+- **暂缓：**`PhaseParaCompare` 的组合框 `Model` 及项类型使用两个项目 GUID。在源项目文件中仅查到引用，未找到对应的显式定义；不能据此判定源运行时一定失效。本批未复制这个组件，也未猜测替代绑定。
+- **验证：**隔离副本按工程根核对八个模板可达，九个显式 ID 未与目标冲突；Studio 1.8.0.555 于 14:05:49 原生日志确认导出成功，有导出产物，且副本生成的 C# 含全部八个包装类。原生进程正常退出后停止仍在等待的包装脚本，未取得其最终退出码。核对目标 UI 清单未发生并发改动后安装，逐文件比对及根挂载复查通过；主工程 C# 构建 0 错误、27 警告。未启动 Runtime、部署或连接 PLC。
+
+人工清单（仅设计模式）：
+
+- [ ] 打开 `UI/Templates/PhaseTemplate/PhaseParaTemplateUnit`，可见 `PhaseSinglePara`、`PhaseValvePanel`、`PhaseParasPanel`、`PanelEndConditionGroup`；打开单参数及阀门面板，检查数值输入及 ON/OFF 显示。
+- [ ] 展开 `EndConditionUnit`：可见 `SelectItemTemplatePanel`、`PanelEndConditionsEnable`、`PanelEndConditionsOperator`、`PanelEndConditionSelection`。打开运算符及选择面板查看设计布局，不操作设备。
+- [ ] 检查原五套配方和第 08 批报表编辑面板仍在；不修改，关闭并重新打开目标主工程，上述节点仍可打开且无新加载错误。
+
+2026-12-09 14:14 用户确认第 09 批设计时验收通过。动态创建 Phase 参数控件、缓冲数据回显和条件选择交互仍需待完整 Phase 页面可达后在隔离 Runtime 验证；本次反馈不包含这些项目。
+
+## 10 · Operation 模板与 Dashboard 模型（2026-12-09，人工设计时已验收）
+
+- **变更：**在 `UI/Templates/OperationTemplate` 迁入原版 `ControlFaceplates`、`ParameterWithStatus`、五个信息卡片、三个布局容器及 `BatchProgress`，共 11 个类型。完整 `Model/DashboardData` 保留 `ControlDashboard`、`ProductionDashboard`、`QualityDashboard`、`SustanabilityDashboard`（源拼写）四组。`CardChart` 暂缓：其 WebBrowser 依赖 `Model/EchartLibrary/PieCharts/Pie4/URL`，未用静态图片或空地址代替。未新增导航或向现有运行画面放置实例。
+- **离线验证：**两份定义按源映射比对；1,010 个节点条目、16 个显式 ID；11 个不同图片资源与源字节一致。两种面板的绝对模型引用均能解析至目标，保留原表达式和相对链接。隔离副本原生日志于 14:20:46 确认 Studio 1.8.0.555 成功导出，产物存在，11 个包装类均生成。原生 Studio 退出后停止了仍在等待的包装脚本，未取得其退出码。安装后复核两个包含清单与节点文件，主工程构建 0 错误、27 警告。未启动 Runtime、部署或连接 PLC。
+- **Studio 清单：**打开上述两个面板，检查模式选择框、输入框和状态开关布局；在 `ControlDashboard/Module` 核对 `Auto`、`Manual`；打开 `BatchProgress` 及信息卡片检查布局、图标。关闭重开，确认本批节点与旧五套配方仍在。
+- **须 Runtime（未测试，待原版宿主页面可达）：**用与 PLC 物理或网络隔离的测试副本、临时数据目录，不在现场主工程运行。切换两个面板的模式：按源 `Enabled` 表达式，`Auto` 应禁用 `ControlFaceplates` 的输入框及 `ParameterWithStatus` 的数值输入和开关；`Manual` 应重新启用；再切回确认。验证启用状态无需写入实际设定值或操作阀门。模板预览、默认文字和导出结果不能证明交互有效。
+
+2026-12-09 14:46 用户确认第 10 批设计时验收通过；未反馈 Runtime 测试。下一批写入前已从目标 `40ce229` 建立本地提交 `3826fa1`，仅含本批四个文件，提交后目标工作树干净。未推送。
+
+## 后续记录模板
+
+每次迁移、修复或单独验证后，在本模板**之前**追加记录；同一批复验可在原批次下面追加日期和结果。保留失败、撤回和未验证事项，不用新的“通过”覆盖旧证据。同步更新开头的最新状态；有可复用经验时再更新 Skill。
+
+```text
+批次 / 日期 / 状态：
+源功能 → 目标路径；本批迁入、保留或有意未迁的内容：
+冲突或问题 → 原因（未知则注明）→ 处理：
+自动/静态验证：检查对象、关键结果、失败项及证据：
+人工清单：Studio 位置 → 操作 → 预期：
+复验反馈：日期、通过/失败/待验、未覆盖范围：
+```
