@@ -51,5 +51,6 @@ user-invocable: true
 | 建表脚本随记录器引入后，编译在 `PhaseManager` 报 6 个 UI 类型缺失 | 建表仅依赖列类型映射。六个 UI 包装类实际在源 `Private/UITypeDefinitions.cs`；其图形定义分布在 `PhaseParaTemplateUnit` 及子目录 `EndConditionUnit`。 | 本批仅抽出原映射，保留完整源表及生成方法；构建和隔离导出成功。后续迁回记录器时复用同一映射；迁 Phase UI 时应迁原图形定义并验证目标生成的类型，不复制源 `Private` 或造桩。 |
 
 | 模块路径映射正确，但组合框引用的是内嵌 GUID | 源 `PhaseParaCompare` 的 `Model` 和项类型有两个项目 GUID，文本搜索未找到显式定义，不能断定它们运行时无效，也不能擅自改为空。 | 暂缓该组件，独立迁入其余八个类型。隔离导出后检查**目标生成的** `Private/UITypeDefinitions.cs` 包含每个预期包装类，再比对目标清单基线并安装；这不代替控件运行时验收。 |
+| 流程行模板设计时没有内容 | 两个 `RecipeFlow*Row` 类型在源版仅含尺寸与对齐；`GenerateBatchRunFlow` 实际使用另一组列表项。 | 分别查宿主实例及生成器的取型逻辑，不按模板名称推断业务行为。不向空模板补控件，也不把加载成功当作动态步骤已验收。 |
 
 产品行为查证结合项目的 `zh-help-reference` 与版本匹配的 1.8 本地帮助；Studio 导出按 `factorytalk-optix-cli` 的隔离副本、独立日志和不部署要求执行。若后续目标版本、现场结论或用户授权有变，更新相应案例，不把本次经验推广成所有项目的产品保证。
