@@ -1,6 +1,6 @@
 # RedeiptEditor → SemiAutomatedTFF 迁移与验收日志
 
-**截至 2026-12-09 14:46：**第 10 批 Operation 模板及 Dashboard 模型已由用户确认设计时验收通过，目标 `main` 已本地提交。完整编辑器、运行时业务及 PLC 联调均未验收。
+**截至 2026-12-09 14:58：**第 11 批自动设计时验收通过，未做 GUI 人工点检。完整编辑器、运行时业务及 PLC 联调均未验收。
 
 本日志记发生过的事，包括失败和撤回；[迁移 Skill](../.github/skills/optix-project-migration/SKILL.md) 记以后如何操作。以下时间为本地时间，同一天的批次按执行顺序排列。
 
@@ -116,6 +116,16 @@
 - **须 Runtime（未测试，待原版宿主页面可达）：**用与 PLC 物理或网络隔离的测试副本、临时数据目录，不在现场主工程运行。切换两个面板的模式：按源 `Enabled` 表达式，`Auto` 应禁用 `ControlFaceplates` 的输入框及 `ParameterWithStatus` 的数值输入和开关；`Manual` 应重新启用；再切回确认。验证启用状态无需写入实际设定值或操作阀门。模板预览、默认文字和导出结果不能证明交互有效。
 
 2026-12-09 14:46 用户确认第 10 批设计时验收通过；未反馈 Runtime 测试。下一批写入前已从目标 `40ce229` 建立本地提交 `3826fa1`，仅含本批四个文件，提交后目标工作树干净。未推送。
+
+## 11 · 配方信息面板与状态模型（2026-12-09，自动设计时验收通过）
+
+- **提交基线：**写入前目标仓库为 `3826fa1`、源迁移文档为 `fe7c108`，均在 `main`，未推送。已确认目标工程关闭。
+- **变更：**迁入 `UI/Widgets/ReceiptInfoPannel`（保留原拼写），以及 `Model/UIData` 原版 `ReceiptStatus`、`ReceiptStatusSet`、`DiscardedData`、`DiscardedInfo`、`RecipeList`。保留三组废弃列表配置及原 SQL，包括未提供查询初值的 `UnusedOperation/Query`。未执行查询，未接入发布、废弃或删除流程。
+- **离线验证：**六份定义共 255 个节点条目，11 个显式 ID 未发现冲突，3 个图片资源与源字节一致。状态、选中树节点、图形类型及 `ReceiptDB` 的项目引用从根可解析。隔离 Studio 1.8.0.555 于 14:51:55 原生导出成功，产物和面板包装类存在；原生进程关闭后停止仍在等待的包装脚本，未取得其退出码。安装后复核定义与引用，目标构建 0 错误、27 警告。未启动 Runtime 或连接 PLC。
+- **人工清单：**打开面板核对配方名、当前状态、可选状态、选中 Operation/Phase 的布局；核对 `ReceiptStatus` 的 `Development`、`Released`、`Discarded` 和 `ReceiptStatusSet` 的初值 `Development`；在 `DiscardedData` 的三个列表下查看各自 `ItemKindNodeId` 均指向迁入的 `ReceiptDB`。不修改关闭重开，核对节点及旧五套配方仍在。
+- **需 Runtime，待原版宿主可达：**在与 PLC 隔离且使用临时数据的副本，分别选中测试 Receipt、Operation、Phase，核对名称回显；改变状态下拉选项，核对 `ReceiptStatusSet` 和当前状态标签随选择更新。该交互仅证明 UI 写入状态变量，不证明数据库持久化或正式发布/废弃成功。勿用真实配方做此测试。
+
+2026-12-09 14:58 按用户要求改为自动验收。三个目标文件与本批已成功导出的快照逐一核对 SHA-256 相同，导出日志与产物已复核；仅覆盖上述离线项目，未人工查看 GUI 或执行状态切换。下一批前目标提交 `d83dba9`，未推送。
 
 ## 后续记录模板
 
