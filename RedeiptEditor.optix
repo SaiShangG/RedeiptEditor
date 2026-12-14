@@ -115,14 +115,14 @@ Project:
    Module: FTOptix.EventLogger.Net
    Version: 1.0
  Statistics:
-  TotalNodeCount: 22393
+  TotalNodeCount: 22481
   Objects: 3774
   ObjectTypes: 94
-  Variables: 18383
+  Variables: 18471
   VariableTypes: 11
   DataTypes: 22
   Methods: 109
-  References: 297
+  References: 298
   ReferenceTypes: 0
   Files: 68
  Nodes:

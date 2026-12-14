@@ -303,6 +303,31 @@ Children:
               Type: DynamicLink
               DataType: NodePath
               Value: "../../../Label1/OutputText@Value"
+          - Name: FieldKey
+            Type: BaseDataVariableType
+            DataType: String
+            Value: "ba324bd2-5111-553d-8377-9cf178364d4e"
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+          - Name: RightMargin
+            Id: g=acd07cc9f46aee765f83dc97a2e5c105
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: LeftMargin
+            Id: g=1d5c018db14866a2e4ddb9e2bbd0d8ab
+            Type: BaseDataVariableType
+            DataType: Size
+            Value: 1.0
+          - Name: TopMargin
+            Id: g=9e5129a07531f6204c721a43c9b9b234
+            Type: BaseDataVariableType
+            DataType: Size
         - Name: Label2
           Type: ReportLabel
           Children:
@@ -314,6 +339,18 @@ Children:
               Type: DynamicLink
               DataType: NodePath
               Value: "../../../Label2/OutputText@Value"
+          - Name: FieldKey
+            Type: BaseDataVariableType
+            DataType: String
+            Value: "c8a7fb67-24d5-50e0-b0e7-a6492e66713b"
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
         - Name: Label3
           Type: ReportLabel
           Children:
@@ -325,6 +362,18 @@ Children:
               Type: DynamicLink
               DataType: NodePath
               Value: "../../../Label3/OutputText@Value"
+          - Name: FieldKey
+            Type: BaseDataVariableType
+            DataType: String
+            Value: "86c2e292-f5f0-536f-844a-05192cbd0563"
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
         - Name: Label4
           Type: ReportLabel
           Children:
@@ -336,6 +385,22 @@ Children:
               Type: DynamicLink
               DataType: NodePath
               Value: "../../../Label4@Value"
+          - Name: FieldKey
+            Type: BaseDataVariableType
+            DataType: String
+            Value: "228e8123-1341-594a-9931-b122ad96fd98"
+          - Name: FontFamily
+            Type: BaseDataVariableType
+            DataType: Font
+            Value: "Microsoft YaHei UI"
+          - Name: WordWrap
+            Type: BaseDataVariableType
+            DataType: Boolean
+            Value: true
+        - Name: RightMargin
+          Id: g=f3726dbce42a5956e7ce6a8f89117a21
+          Type: BaseDataVariableType
+          DataType: Size
       - Name: Label1
         Type: BaseDataVariableType
         DataType: String
@@ -361,6 +426,30 @@ Children:
           Type: BaseDataVariableType
           DataType: String
           Value: "0"
+        - Name: SourceMode
+          Type: BaseDataVariableType
+          DataType: String
+          Value: "StaticText"
+        - Name: SourceTag
+          Id: g=b32836d3337fd9deda2757e7bea9cfb2
+          Type: NodePointer
+          DataType: NodeId
+        - Name: Required
+          Type: BaseDataVariableType
+          DataType: Boolean
+          AccessLevel: Read
+          Value: true
+        - Name: ExpectedDataType
+          Type: BaseDataVariableType
+          DataType: String
+          AccessLevel: Read
+          Value: "String"
+        - Name: Format
+          Type: BaseDataVariableType
+          DataType: String
+        - Name: Unit
+          Type: BaseDataVariableType
+          DataType: String
       - Name: Label2
         Type: BaseDataVariableType
         DataType: String
@@ -386,6 +475,30 @@ Children:
           Type: BaseDataVariableType
           DataType: String
           Value: "0"
+        - Name: SourceMode
+          Type: BaseDataVariableType
+          DataType: String
+          Value: "StaticText"
+        - Name: SourceTag
+          Id: g=5e906220b036ea4c3bab213adafae564
+          Type: NodePointer
+          DataType: NodeId
+        - Name: Required
+          Type: BaseDataVariableType
+          DataType: Boolean
+          AccessLevel: Read
+          Value: true
+        - Name: ExpectedDataType
+          Type: BaseDataVariableType
+          DataType: String
+          AccessLevel: Read
+          Value: "String"
+        - Name: Format
+          Type: BaseDataVariableType
+          DataType: String
+        - Name: Unit
+          Type: BaseDataVariableType
+          DataType: String
       - Name: Label3
         Type: BaseDataVariableType
         DataType: String
@@ -411,6 +524,30 @@ Children:
           Type: BaseDataVariableType
           DataType: String
           Value: "0"
+        - Name: SourceMode
+          Type: BaseDataVariableType
+          DataType: String
+          Value: "StaticText"
+        - Name: SourceTag
+          Id: g=82b3b5e69faf655ca7639f720c1895ef
+          Type: NodePointer
+          DataType: NodeId
+        - Name: Required
+          Type: BaseDataVariableType
+          DataType: Boolean
+          AccessLevel: Read
+          Value: true
+        - Name: ExpectedDataType
+          Type: BaseDataVariableType
+          DataType: String
+          AccessLevel: Read
+          Value: "String"
+        - Name: Format
+          Type: BaseDataVariableType
+          DataType: String
+        - Name: Unit
+          Type: BaseDataVariableType
+          DataType: String
       - Name: Label4
         Type: BaseDataVariableType
         DataType: String
@@ -436,6 +573,38 @@ Children:
           Type: BaseDataVariableType
           DataType: String
           Value: "0"
+        - Name: SourceMode
+          Type: BaseDataVariableType
+          DataType: String
+          Value: "StaticText"
+        - Name: SourceTag
+          Id: g=b92adf4062000eee2a83025756982c6e
+          Type: NodePointer
+          DataType: NodeId
+        - Name: Required
+          Type: BaseDataVariableType
+          DataType: Boolean
+          AccessLevel: Read
+          Value: true
+        - Name: ExpectedDataType
+          Type: BaseDataVariableType
+          DataType: String
+          AccessLevel: Read
+          Value: "BaseDataType"
+        - Name: Format
+          Type: BaseDataVariableType
+          DataType: String
+        - Name: Unit
+          Type: BaseDataVariableType
+          DataType: String
+      - Name: RightMargin
+        Id: g=3555c620ffb9b753034c3917dd6fc518
+        Type: BaseDataVariableType
+        DataType: Size
+      - Name: TopMargin
+        Id: g=28e98d1e97ee8adced7cd5b0d13220db
+        Type: BaseDataVariableType
+        DataType: Size
     - Name: HeaderT1
       Type: HeaderT3
       Children:
@@ -456,6 +625,19 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "../../../../Label1/OutputText"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+            - Name: LeftMargin
+              Id: g=c4c118224ce257d6b74bd8c2124ccdfc
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 1.0
           - Name: Label2
             Type: ReportLabel
             Children:
@@ -467,41 +649,222 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "../../../../Label2/OutputText"
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "78924c6f-abaf-5abb-b741-e3eff3329dff"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+          - Name: LeftMargin
+            Id: g=c7e50d9233da5a9224821e9b4cc738e1
+            Type: BaseDataVariableType
+            DataType: Size
+          - Name: TopMargin
+            Id: g=cc9bf50207e859223dcb6e89c0137329
+            Type: BaseDataVariableType
+            DataType: Size
         - Name: Panel2
           Type: ReportPanel
           Children:
           - Name: Label1
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "6f297ccd-7dc2-5f73-ab69-f0a353cb71d3"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+            - Name: LeftMargin
+              Id: g=958ee5ae50969de6e2ce97f41c45529e
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 1.0
           - Name: Label2
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "c986bc1a-e99b-5193-8d1a-08ee81f39147"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+          - Name: TopMargin
+            Id: g=52b20340ecc4d013b3a2a1866c7ef013
+            Type: BaseDataVariableType
+            DataType: Size
         - Name: Panel3
           Type: ReportPanel
           Children:
           - Name: Label1
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "b43b7761-e749-53a0-8e93-f0412e1e71c1"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
           - Name: Label2
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "2bb9993c-12d1-58a6-9db9-0b5fa2e94475"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+          - Name: TopMargin
+            Id: g=8fca9cab1836e8d211469b0bd6e97885
+            Type: BaseDataVariableType
+            DataType: Size
         - Name: Panel4
           Type: ReportPanel
           Children:
           - Name: Label1
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "1632404f-f0b5-5818-9f31-5dc4e6bbbc4d"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+            - Name: LeftMargin
+              Id: g=b3db5f2ebb7c1cd731557dd8aa2f4322
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 1.0
           - Name: Label2
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "7b59cb6e-f556-5fcf-b903-7b901f30be4a"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+          - Name: LeftMargin
+            Id: g=3dfb166ae37244b282d13a32992d86b4
+            Type: BaseDataVariableType
+            DataType: Size
         - Name: Panel5
           Type: ReportPanel
           Children:
           - Name: Label1
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "7113bec5-7c5b-5bed-9136-01d26c140524"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+            - Name: LeftMargin
+              Id: g=a00e89ce17ffd1035de5519f8925c737
+              Type: BaseDataVariableType
+              DataType: Size
+              Value: 1.0
           - Name: Label2
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "07189a70-767a-58c6-849d-3f3f53ab9913"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
         - Name: Panel6
           Type: ReportPanel
           Children:
           - Name: Label1
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "c5fcabcd-b97a-55f5-ae37-575b7484b295"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
           - Name: Label2
             Type: ReportLabel
+            Children:
+            - Name: FieldKey
+              Type: BaseDataVariableType
+              DataType: String
+              Value: "54d38f76-e816-5a3e-b432-eec76b1e7545"
+            - Name: FontFamily
+              Type: BaseDataVariableType
+              DataType: Font
+              Value: "Microsoft YaHei UI"
+            - Name: WordWrap
+              Type: BaseDataVariableType
+              DataType: Boolean
+              Value: true
+        - Name: RightMargin
+          Id: g=fcbf84c892590e3c63318d29041e2834
+          Type: BaseDataVariableType
+          DataType: Size
       - Name: Label1
         Type: BaseDataVariableType
         DataType: String
@@ -550,6 +913,10 @@ Children:
           Type: BaseDataVariableType
           DataType: String
           Value: "0"
+      - Name: RightMargin
+        Id: g=7bcbc44fcff169ec58fab6beb5815d3a
+        Type: BaseDataVariableType
+        DataType: Size
   - Name: Sections
     Type: ReportColumnLayout
     Children:
@@ -3416,13 +3783,16 @@ Children:
             DataType: Boolean
             Value: true
           - Name: RightMargin
+            Id: g=ef4ec347347bf5fc007ec5c4ad628658
             Type: BaseDataVariableType
             DataType: Size
           - Name: LeftMargin
+            Id: g=ad94555beb5d4eeadd7c64a4ebcefeb6
             Type: BaseDataVariableType
             DataType: Size
             Value: 1.0
           - Name: TopMargin
+            Id: g=e9396a66efeb5c14343c53996672e567
             Type: BaseDataVariableType
             DataType: Size
         - Name: Label2
@@ -3911,12 +4281,15 @@ Children:
               Type: BaseDataVariableType
               DataType: LocalizedText
         - Name: RightMargin
+          Id: g=151e8e0d7093de515eb19ceb7325f729
           Type: BaseDataVariableType
           DataType: Size
       - Name: RightMargin
+        Id: g=0a06e5afbba9ab586e228ee8c8c4aff4
         Type: BaseDataVariableType
         DataType: Size
       - Name: TopMargin
+        Id: g=51891771269ec208627b7863f09ff276
         Type: BaseDataVariableType
         DataType: Size
       - Name: Label1
@@ -3954,6 +4327,7 @@ Children:
           DataType: String
           Value: "StaticText"
         - Name: SourceTag
+          Id: g=17201fed87140d8362fc31eab695247a
           Type: NodePointer
           DataType: NodeId
         - Name: Required
@@ -4007,6 +4381,7 @@ Children:
           DataType: String
           Value: "StaticText"
         - Name: SourceTag
+          Id: g=2f9bdd660ad15997a2fa0212fd07acdf
           Type: NodePointer
           DataType: NodeId
         - Name: Required
@@ -4060,6 +4435,7 @@ Children:
           DataType: String
           Value: "StaticText"
         - Name: SourceTag
+          Id: g=5270fd6d9aea76a4679e56e037e8737c
           Type: NodePointer
           DataType: NodeId
         - Name: Required
@@ -4113,6 +4489,7 @@ Children:
           DataType: String
           Value: "StaticText"
         - Name: SourceTag
+          Id: g=a8dfd598aa442857a167b154369e200c
           Type: NodePointer
           DataType: NodeId
         - Name: Required
@@ -4469,6 +4846,7 @@ Children:
               DataType: Boolean
               Value: true
             - Name: LeftMargin
+              Id: g=af6da1b98401c0da72cd9ac192562d6e
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -4647,9 +5025,11 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: LeftMargin
+            Id: g=bad8b9ad925cadbfe083e2c949cd523c
             Type: BaseDataVariableType
             DataType: Size
           - Name: TopMargin
+            Id: g=b5c306df9c7983330bd70406bd6dd565
             Type: BaseDataVariableType
             DataType: Size
         - Name: Panel2
@@ -4836,6 +5216,7 @@ Children:
               DataType: Boolean
               Value: true
             - Name: LeftMargin
+              Id: g=fe509084d9ebf738da9dcb0fa1997706
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -5052,6 +5433,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: TopMargin
+            Id: g=7f73d3ea1bce5cee25de9f93635805e7
             Type: BaseDataVariableType
             DataType: Size
         - Name: Panel3
@@ -5471,6 +5853,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: TopMargin
+            Id: g=874f0266753fb30c42c60e98c96d594b
             Type: BaseDataVariableType
             DataType: Size
         - Name: Panel4
@@ -5657,6 +6040,7 @@ Children:
               DataType: Boolean
               Value: true
             - Name: LeftMargin
+              Id: g=3f5870622dd20d06c0fb10db1994647e
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -5853,6 +6237,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: LeftMargin
+            Id: g=93bcac8f9f38bff30aaded1fdcd12bf9
             Type: BaseDataVariableType
             DataType: Size
         - Name: Panel5
@@ -6039,6 +6424,7 @@ Children:
               DataType: Boolean
               Value: true
             - Name: LeftMargin
+              Id: g=644e3e9a2be2d0af354b02461f49fb8c
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -6693,6 +7079,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
         - Name: RightMargin
+          Id: g=767c61a18626a8a6f977084a94fa24bc
           Type: BaseDataVariableType
           DataType: Size
       - Name: TopMargin
@@ -6716,6 +7103,7 @@ Children:
             Type: BaseDataVariableType
             DataType: LocalizedText
       - Name: RightMargin
+        Id: g=bf86707d8993f3d78ec6944625f710ec
         Type: BaseDataVariableType
         DataType: Size
       - Name: Label1
@@ -6775,6 +7163,7 @@ Children:
       ReferenceType: HasComponent
       Children:
       - Name: Height
+        Id: g=6376e13b4bd2eafe95b68b5b0dde790d
         Type: BaseDataVariableType
         DataType: Size
         Value: 30.0
@@ -6785,6 +7174,9 @@ Children:
         DataType: Color
         ModellingRule: Optional
         Value: "#ffffff"
+      - Class: Reference
+        Target: ns=3;i=504
+        Direction: Forward
     - Name: FlowPathSection
       Id: g=44919e1363c45457a153465f797c0cc1
       Supertype: PanelSection
@@ -6795,6 +7187,7 @@ Children:
         DataType: Size
         Value: 46.0
       - Name: Height
+        Id: g=edf0e68f06acf6ce309e4a443229db26
         Type: BaseDataVariableType
         DataType: Size
         Value: 59.0
@@ -6802,20 +7195,25 @@ Children:
         Type: ReportRectangle
         Children:
         - Name: Width
+          Id: g=19f0ebb7661d3f74d34c1d10dffdca0f
           Type: BaseDataVariableType
           DataType: Size
           Value: 46.0
         - Name: Height
+          Id: g=6e00ba7c523330f26fdbf2b783f326c6
           Type: BaseDataVariableType
           DataType: Size
           Value: 6.5
         - Name: LeftMargin
+          Id: g=788398988ad065fb5e57643031be099e
           Type: BaseDataVariableType
           DataType: Size
         - Name: TopMargin
+          Id: g=3a68c5e9b1f4ad0a6d28594361ce082f
           Type: BaseDataVariableType
           DataType: Size
         - Name: BorderThickness
+          Id: g=603af649a5d5052c549177ce197d2cd5
           Type: BaseDataVariableType
           DataType: Size
           Value: 0.25
@@ -6831,10 +7229,12 @@ Children:
           Type: ReportLabel
           Children:
           - Name: Width
+            Id: g=ae1f58d0ba01b01b291ac9bf6d301053
             Type: BaseDataVariableType
             DataType: Size
             Value: 46.0
           - Name: Height
+            Id: g=9c580fb1339e78e44380ecb2cad0dd36
             Type: BaseDataVariableType
             DataType: Size
             Value: 6.5
@@ -6895,21 +7295,26 @@ Children:
         Type: ReportRectangle
         Children:
         - Name: Width
+          Id: g=8559b7a0de66981d566afd422f0d7914
           Type: BaseDataVariableType
           DataType: Size
           Value: 23.0
         - Name: Height
+          Id: g=f3ff30d1db7f924528cf061e9b0dd45f
           Type: BaseDataVariableType
           DataType: Size
           Value: 7.5
         - Name: LeftMargin
+          Id: g=e47b58d03cc1ab3dae7fd8406310b5e1
           Type: BaseDataVariableType
           DataType: Size
         - Name: TopMargin
+          Id: g=3bb3be86646b9acf7b3fa047bf3fc9cf
           Type: BaseDataVariableType
           DataType: Size
           Value: 6.5
         - Name: BorderThickness
+          Id: g=1f7f8e67872b5f0d38f18c0b90728b4b
           Type: BaseDataVariableType
           DataType: Size
           Value: 0.25
@@ -6935,10 +7340,12 @@ Children:
             ModellingRule: Optional
             Value: 3
           - Name: Width
+            Id: g=f850a37b15ac8d1b955e57987ccf16ad
             Type: BaseDataVariableType
             DataType: Size
             Value: 23.0
           - Name: Height
+            Id: g=e847b37415b7476c8acf224d52751dc7
             Type: BaseDataVariableType
             DataType: Size
             Value: 7.5
@@ -6984,21 +7391,26 @@ Children:
         Type: ReportRectangle
         Children:
         - Name: Width
+          Id: g=6a94fb3d630f4b59c55cdfae4173f7bd
           Type: BaseDataVariableType
           DataType: Size
           Value: 23.0
         - Name: Height
+          Id: g=a1b91e7193730f8e740a86e43a187a1f
           Type: BaseDataVariableType
           DataType: Size
           Value: 7.5
         - Name: LeftMargin
+          Id: g=a0d1c14ae255065e619102b951fcbb4f
           Type: BaseDataVariableType
           DataType: Size
         - Name: TopMargin
+          Id: g=9c7a7d694a6d43bd630101f712b2903e
           Type: BaseDataVariableType
           DataType: Size
           Value: 6.5
         - Name: BorderThickness
+          Id: g=d7d8af1e7e94a6616b45eeff66580a53
           Type: BaseDataVariableType
           DataType: Size
           Value: 0.25
@@ -7024,10 +7436,12 @@ Children:
             ModellingRule: Optional
             Value: 3
           - Name: Width
+            Id: g=f31ec4788c77f41c85cc965e2514a179
             Type: BaseDataVariableType
             DataType: Size
             Value: 23.0
           - Name: Height
+            Id: g=93bdcffe74a23f860f2c2bb7932fa449
             Type: BaseDataVariableType
             DataType: Size
             Value: 7.5
@@ -7294,17 +7708,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=f220bde88ff9ed274af6f134b64d986c
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=5d34fcebe1144b05d6f126e61e945818
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=836ef135a9f27d5df9cf6aebcedcf03e
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=9142a9371f6dd56907a51db5dde06dac
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -7314,9 +7732,11 @@ Children:
             ModellingRule: Optional
             Value: "#b3b3b3"
           - Name: RightMargin
+            Id: g=c0d30c09d70058db3325801fe1dcabf1
             Type: BaseDataVariableType
             DataType: Size
           - Name: LeftMargin
+            Id: g=c73ac33c871eb4175787158a5ac378d7
             Type: BaseDataVariableType
             DataType: Size
         - Name: TopMargin
@@ -7485,17 +7905,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=b1f915789440ab353685345dfab3d543
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=0d1a514a8e72277335822641080b006f
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=23bb4b23bd5fc972ff1fd04d0c10e33b
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=e867354e5269d048a5bddab46cd0c39a
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -7526,6 +7950,7 @@ Children:
             ModellingRule: Optional
             Value: "#b3b3b3"
           - Name: RightMargin
+            Id: g=5c100888033761b57404a124e5364734
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle3
@@ -7673,17 +8098,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=052263db2b0743e83b2a6f1ef76ed7b5
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=9b1dfef25da6594c32772fba76643ee2
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=c329578b36d30d93a1ea3a83dd7d5e76
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=8ef82aee6c0b2ea532b55dc90054b787
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -7714,6 +8143,7 @@ Children:
             ModellingRule: Optional
             Value: "#b3b3b3"
           - Name: RightMargin
+            Id: g=7c11bb679a5a247de5a0c74ce497b78b
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle4
@@ -7861,17 +8291,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=ea336e61135666c090368865577e1ae2
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=8d7cd0b110446cd946c1d788f7f01f19
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=d41a9c7d6442d526130f4abcc7255bab
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=5d980ab83f18b1bd3b2ad05571a574db
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -7902,9 +8336,11 @@ Children:
             ModellingRule: Optional
             Value: "#b3b3b3"
           - Name: RightMargin
+            Id: g=44c6b1b227c1099fe1bc501f8e1c6faf
             Type: BaseDataVariableType
             DataType: Size
         - Name: RightMargin
+          Id: g=c3bdc0d59756c552549f0f3ac5c7ba55
           Type: BaseDataVariableType
           DataType: Size
       - Name: Panel2
@@ -8126,24 +8562,30 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=257fd156bd1801ee4fd7c718638a4e1f
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=952361261bb8b7ab897962a8e149cf5c
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=e776801e4fd7f01719e04f348f07ce3d
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=d4c6eda6f368eca4b9246cb7d6cb4314
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
           - Name: RightMargin
+            Id: g=900213630e666e4eaca14fe2671d94a9
             Type: BaseDataVariableType
             DataType: Size
           - Name: LeftMargin
+            Id: g=c1585a684aea58ac281858ced32ad904
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle2
@@ -8291,17 +8733,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=6c47c81595ab65ef1ad80607f0343a77
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=424bfae5a4a8886d92e67131141dc0fd
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=5d0ef67e4f4e52e2e916966845573e74
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=9fbf59bdf2d56c4421e41592ea02de33
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -8327,6 +8773,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=d9d13d55a6ef0ad10056f97154948113
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle3
@@ -8474,17 +8921,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=d7f49ac1d80bae5a15bee05661c3220d
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=b9a41e38043c92220a765e92459af96a
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=161fbd2bf50e5298053645c345514c20
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=f2295ee8c2c8b9421ee1c22b54b04f4e
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -8510,6 +8961,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=158b2d32d7bdf4f8e1b0a6e7a00a521e
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle4
@@ -8657,17 +9109,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=5d24369aa29aea13a4c532cdcc72861a
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=2f98f1e6480327727a7ef09d6d23ce12
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=ab8a15cb8f38a9846e9c0c1c332fa3a3
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=4409138a89891b1ef8424221d0257ecb
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -8693,9 +9149,11 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=ff1e4e2ca221aa07a17b9a9e7e1e7f5b
             Type: BaseDataVariableType
             DataType: Size
         - Name: RightMargin
+          Id: g=aa3c22b4672377f28aefa5e714f3441e
           Type: BaseDataVariableType
           DataType: Size
       - Name: Panel3
@@ -8917,24 +9375,30 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=950d59363f65ee72830916f11af02c75
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=00a297ac5a412db1a0243f88d51f12c2
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=7fdfe1712ffcf362d9ec81fa56a07abe
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=8d09eee542c08f7704a0f1f7da72b74d
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
           - Name: RightMargin
+            Id: g=fb19aa47e32ffcfee357a47fa067e160
             Type: BaseDataVariableType
             DataType: Size
           - Name: LeftMargin
+            Id: g=90d0891923729324c516307f826ba9d3
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle2
@@ -9082,17 +9546,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=86c67cb7fca3e70462c109536d556cc3
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=2f37703b6f4db5d9cc5ed6a00be79a3d
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=c3dc88119ec2321924446ed4a3f939b3
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=15e645e40acc1625845de280070404c3
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -9118,6 +9586,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=3531c0866e607c63f3ee71e475b21e06
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle3
@@ -9265,17 +9734,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=2bfef72cc4beae01b32c8b305188e25c
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=be95cd379beacad1927c754329389944
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=bb0dfe633d1f75bacf3248e57d79456b
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=f735929900d7ee73fd2501d8bb4a3098
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -9301,6 +9774,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=d135c1b4b5b77c7498271edd97dc72f3
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle4
@@ -9448,17 +9922,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=36d8d1b5810d6cd1a20bdcecf0b64cb0
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=c4a67e60cf6e41cb4cdce73d1e0c8c95
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=5fba9e802484aa799d48fd4b50ee04be
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=abc334079ce7e50854a4fd46a25dff7a
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -9484,9 +9962,11 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=3b11bf2be72d2e99e93230a8bdb3c84a
             Type: BaseDataVariableType
             DataType: Size
         - Name: RightMargin
+          Id: g=00f4f2a416870ae2250a643d2d7e6c14
           Type: BaseDataVariableType
           DataType: Size
       - Name: Panel4
@@ -9708,24 +10188,30 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=291269e1cd3b7727c4658424799bd54e
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=efe5558246df753168506d87130c5b75
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=dd0028eb35a4532d4dcd1ed99c0639f4
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=6fcab2baa78da1ae5f57cd99249cdfb6
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
           - Name: RightMargin
+            Id: g=6f6d28db5152e7c0fd26559c2865e71b
             Type: BaseDataVariableType
             DataType: Size
           - Name: LeftMargin
+            Id: g=86a53bf218d2e1c87c6ae50afbdcd4c3
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle2
@@ -9873,17 +10359,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=484ec9f1c15bd6fbc9b526f06e0e2227
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=eea95d7f62f217a44ee9c54140a59c5d
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=f2df50d7dda8c8280c296830f59ab5cf
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=46c5764b8562527bde8f8852c5079d58
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -9909,6 +10399,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=c4d7647643b45868d16fb3c18918bed5
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle3
@@ -10056,17 +10547,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=af75b3e36bbd6ff164ca17ab4698dac5
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=7b5a496b8cd2ec01bf7d07d5aed15ae9
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=95bf91543c60f28ef9ca0ed50c5c1e6a
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=a2d31bf2736c8caf27222073690c1c57
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -10092,6 +10587,7 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=18b39dfb5641366ca5029d9a6cccfb81
             Type: BaseDataVariableType
             DataType: Size
         - Name: Rectangle4
@@ -10239,17 +10735,21 @@ Children:
               DataType: Boolean
               Value: true
             - Name: RightMargin
+              Id: g=96bfcbc69ddd7b6ce5c476d42d9cb760
               Type: BaseDataVariableType
               DataType: Size
             - Name: Height
+              Id: g=888034f7682be16e5978bcda1ae166ed
               Type: BaseDataVariableType
               DataType: Size
               Value: 18.0
             - Name: LeftMargin
+              Id: g=62dd19ec63ffe5c54be7f8f4aa640405
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
             - Name: TopMargin
+              Id: g=618b797d223eb16ef159caa57d412b12
               Type: BaseDataVariableType
               DataType: Size
               Value: 1.0
@@ -10275,9 +10775,11 @@ Children:
                 Type: BaseDataVariableType
                 DataType: LocalizedText
           - Name: RightMargin
+            Id: g=d7813355408909d2b3d76b6738d213f2
             Type: BaseDataVariableType
             DataType: Size
         - Name: RightMargin
+          Id: g=f6ea94437778ef9ede9f85f0e37d27e5
           Type: BaseDataVariableType
           DataType: Size
       - Name: RightMargin
@@ -10291,6 +10793,7 @@ Children:
         DataType: Size
         Value: 190.0
       - Name: TopMargin
+        Id: g=256bf7a83151e53bcda5380614431929
         Type: BaseDataVariableType
         DataType: Size
       - Name: Columns
@@ -10539,10 +11042,12 @@ Children:
       ReferenceType: HasComponent
       Children:
       - Name: Width
+        Id: g=70c51bc85c1e39bbb6319c5f72906b74
         Type: BaseDataVariableType
         DataType: Size
         Value: 190.0
       - Name: Height
+        Id: g=87138363b106ac3e6ec421bbbe810a52
         Type: BaseDataVariableType
         DataType: Size
         Value: 12.0
@@ -10558,10 +11063,12 @@ Children:
           DataType: String
           Value: "footer.caption"
         - Name: Width
+          Id: g=d16c35a90cfc374dd6fec7eef2637561
           Type: BaseDataVariableType
           DataType: Size
           Value: 300.0
         - Name: Height
+          Id: g=27a882a176b88388d403da1e1cbaff6e
           Type: BaseDataVariableType
           DataType: Size
           Value: 10.0
@@ -10621,14 +11128,17 @@ Children:
           DataType: String
           Value: "PageNumber"
         - Name: LeftMargin
+          Id: g=71b830d15a2c8e6861fdcbbeed01c8d7
           Type: BaseDataVariableType
           DataType: Size
           Value: 310.0
         - Name: Width
+          Id: g=4a972cea5934e7b5c78adb2a94a45a03
           Type: BaseDataVariableType
           DataType: Size
           Value: 230.0
         - Name: Height
+          Id: g=99456341aa2d0a43902da7df960261bd
           Type: BaseDataVariableType
           DataType: Size
           Value: 10.0
@@ -10667,14 +11177,17 @@ Children:
           DataType: String
           Value: "PageCount"
         - Name: LeftMargin
+          Id: g=31e8b5c076d218db75776d4eb5f3e9d2
           Type: BaseDataVariableType
           DataType: Size
           Value: 690.0
         - Name: Width
+          Id: g=faa2e5d3d3194f01a40267bb53425343
           Type: BaseDataVariableType
           DataType: Size
           Value: 100.0
         - Name: Height
+          Id: g=d276c87743f738566a84de272e1eb989
           Type: BaseDataVariableType
           DataType: Size
           Value: 10.0

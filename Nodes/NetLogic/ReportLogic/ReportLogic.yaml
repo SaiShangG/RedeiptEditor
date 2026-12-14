@@ -22,14 +22,17 @@ Children:
   Type: NetLogic
   Children:
   - Name: Templates
+    Id: g=d99361b24451face870ce289cd04afe3
     Type: NodePointer
     DataType: NodeId
     Value: "/Objects/RedeiptEditor/Reports/ReportTemplates"
   - Name: ModelRoot
+    Id: g=a64464dfebccede7cc10fa1882babbe2
     Type: NodePointer
     DataType: NodeId
     Value: "/Objects/RedeiptEditor/Model/ReportBuilder/ReportBuilder"
   - Name: Store
+    Id: g=7c54d21f65cf35f26d7098ff58a91a48
     Type: NodePointer
     DataType: NodeId
     Value: "/Objects/RedeiptEditor/DataStores/BatchRecipeEditorAuditDB"
