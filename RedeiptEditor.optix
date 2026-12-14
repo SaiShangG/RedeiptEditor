@@ -106,15 +106,23 @@ Project:
    Uri: 'urn:FTOptix:Report:Net'
    Module: FTOptix.Report.Net
    Version: 2.6
+  29:
+   Uri: 'urn:FTOptix:EventLogger'
+   Module: FTOptix.EventLogger
+   Version: 2.1
+  30:
+   Uri: 'urn:FTOptix:EventLogger:Net'
+   Module: FTOptix.EventLogger.Net
+   Version: 1.0
  Statistics:
-  TotalNodeCount: 22874
-  Objects: 3779
+  TotalNodeCount: 22481
+  Objects: 3774
   ObjectTypes: 94
-  Variables: 18861
+  Variables: 18471
   VariableTypes: 11
   DataTypes: 22
-  Methods: 107
-  References: 292
+  Methods: 109
+  References: 298
   ReferenceTypes: 0
   Files: 68
  Nodes:

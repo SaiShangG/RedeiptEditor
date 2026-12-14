@@ -127,3 +127,19 @@ Children:
 - File: SystemData/SystemData.yaml
 - File: PhaseConfigurator/PhaseConfigurator.yaml
 - File: UIConfigurator/UIConfigurator.yaml
+- Name: ns=4;LibraryReference
+  Type: ObjectLibraryReference
+  DataType: ObjectLibraryReferenceDataType
+  Value: 
+   {
+    "TypeId": {
+     "Id": 72,
+     "Namespace": 4
+    },
+    "Body": {
+     "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+     "objectGuid": "74b03df044f7c9c4eba7eee8c530dca3",
+     "objectVersion": 1,
+     "highestIgnoredVersion": 0
+    }
+   }

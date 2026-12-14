@@ -315,3 +315,61 @@ Children:
     Type: PropertyType
     DataType: Boolean
     Value: true
+- Name: RunningBatch
+  Type: EventLogger
+  Children:
+  - Name: Enabled
+    Type: PropertyType
+    DataType: Boolean
+    Value: true
+  - Name: Store
+    Type: NodePointer
+    DataType: NodeId
+    Children:
+    - Name: Kind
+      Type: PropertyType
+      DataType: NodeId
+      Value: "/Types/ObjectTypes/BaseObjectType/Store"
+  - Name: EventConfigurations
+    Type: BaseObjectType
+    Children:
+    - Name: EventConfiguration1
+      Type: EventConfiguration
+      Children:
+      - Name: EventType
+        Type: NodePointer
+        DataType: NodeId
+        ReferenceType: HasProperty
+        Children:
+        - Name: Kind
+          Type: PropertyType
+          DataType: NodeId
+          Value: "/Types/EventTypes/BaseEventType"
+      - Name: ExcludeNonInteractiveSessions
+        Type: PropertyType
+        DataType: Boolean
+      - Name: MonitorSubtree
+        Type: PropertyType
+        DataType: Boolean
+        Value: true
+  - Name: EventFieldPaths
+    Type: BaseObjectType
+  - Name: EventArguments
+    Type: BaseObjectType
+    Children:
+    - Name: EventTypeId
+      Type: BaseDataVariableType
+      DataType: NodeId
+  - Name: EventFieldsToLog
+    Type: BaseObjectType
+    Children:
+    - Name: EventFieldToLog1
+      Type: EventFieldToLog
+      DataType: BaseDataType
+      ValueRank: Any
+    - Name: EventFieldToLog2
+      Type: EventFieldToLog
+      DataType: BaseDataType
+      ValueRank: Any
+  - Name: RuntimeNetLogic1
+    Type: NetLogic

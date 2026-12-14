@@ -737,28 +737,25 @@ public class BatchEditorLogic : BaseNetLogic
                 return;
             }
 
-            string oldRecipe = "", oldComments = "", oldStatus = "";
-            try
-            {
-                store.Query(
-                    $"SELECT RecipeName, Comments, Status FROM Batches WHERE Name='{EscapeSql(batchName)}'",
-                    out _, out object[,] oldRows);
-                if (oldRows != null && oldRows.GetLength(0) >= 1)
-                {
-                    oldRecipe = NormalizeDbCell(oldRows[0, 0]);
-                    oldComments = NormalizeDbCell(oldRows[0, 1]);
-                    oldStatus = NormalizeDbCell(oldRows[0, 2]);
-                }
-            }
-            catch { }
+            store.Query(
+                $"SELECT RecipeName, Comments, Status, RecipeID FROM Batches WHERE Name='{EscapeSql(batchName)}'",
+                out _, out object[,] oldRows);
+            if (oldRows == null || oldRows.GetLength(0) != 1)
+                throw new InvalidOperationException($"Expected one batch named '{batchName}'.");
+
+            string oldRecipe = NormalizeDbCell(oldRows[0, 0]);
+            string oldComments = NormalizeDbCell(oldRows[0, 1]);
+            string oldStatus = NormalizeDbCell(oldRows[0, 2]);
+            string oldRecipeId = NormalizeDbCell(oldRows[0, 3]);
 
             string user = ResolveBatchAuditUserBrowseName("Unknown");
             string modifiedDt = RecipeDatabaseTreeLoader.FormatStoredCreatedDateTimeNow();
-            string receiptStatus = LookupReceiptStatusForRecipe(store, recipeName);
+            var (recipeId, receiptStatus) = LookupReceiptForRecipe(store, recipeName);
 
             string sql =
                 "UPDATE Batches SET " +
                 $"RecipeName='{EscapeSql(recipeName)}', " +
+                $"RecipeID={(recipeId == null ? "NULL" : $"'{EscapeSql(recipeId)}'")}, " +
                 $"Comments='{EscapeSql(comments)}', " +
                 $"Status='{EscapeSql(receiptStatus)}', " +
                 $"LastModifiedBY='{EscapeSql(user)}', " +
@@ -766,10 +763,10 @@ public class BatchEditorLogic : BaseNetLogic
                 $"WHERE Name='{EscapeSql(batchName)}'";
 
             store.Query(sql, out _, out _);
-            Log.Info("BatchEditorLogic", $"Updated batch '{batchName}' (RecipeName, Comments, Status={receiptStatus}).");
+            Log.Info("BatchEditorLogic", $"Updated batch '{batchName}' (RecipeName={recipeName}, RecipeID={recipeId ?? "NULL"}, Status={receiptStatus}).");
 
-            string oldSnap = $"RecipeName={oldRecipe}; Comments={oldComments}; Status={oldStatus}";
-            string newSnap = $"RecipeName={recipeName}; Comments={comments}; Status={receiptStatus}";
+            string oldSnap = $"RecipeName={oldRecipe}; RecipeID={oldRecipeId}; Comments={oldComments}; Status={oldStatus}";
+            string newSnap = $"RecipeName={recipeName}; RecipeID={recipeId}; Comments={comments}; Status={receiptStatus}";
             AuditBatch("Act_Save", new Dictionary<string, string> { ["name"] = batchName, ["type"] = "Batch" }, oldSnap, newSnap);
         }
         catch (Exception ex)
@@ -825,32 +822,25 @@ public class BatchEditorLogic : BaseNetLogic
         return s.Replace("'", "''");
     }
 
-    /// <summary>按配方名在 Receipts 表查 Status；无配方名或未命中时使用项目默认状态。</summary>
-    private static string LookupReceiptStatusForRecipe(Store store, string recipeName)
+    /// <summary>保存时用配方名解析唯一的 ReceiptID；重名时不写入批次。</summary>
+    private static (string Id, string Status) LookupReceiptForRecipe(Store store, string recipeName)
     {
-        if (store == null || string.IsNullOrWhiteSpace(recipeName))
-            return RecipeDatabaseTreeLoader.DefaultReceiptStatus;
-        try
-        {
-            store.Query(
-                $"SELECT Status FROM Receipts WHERE Name='{EscapeSql(recipeName)}'",
-                out _, out object[,] rows);
-            if (rows != null && rows.GetLength(0) >= 1)
-            {
-                object cell = rows[0, 0];
-                if (cell != null && cell != DBNull.Value)
-                {
-                    string s = cell.ToString()?.Trim() ?? "";
-                    if (!string.IsNullOrEmpty(s))
-                        return s;
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Log.Warning("BatchEditorLogic", $"LookupReceiptStatusForRecipe: {ex.Message}");
-        }
-        return RecipeDatabaseTreeLoader.DefaultReceiptStatus;
+        if (string.IsNullOrWhiteSpace(recipeName))
+            return (null, RecipeDatabaseTreeLoader.DefaultReceiptStatus);
+
+        store.Query(
+            $"SELECT ReceiptID, Status FROM Receipts WHERE Name='{EscapeSql(recipeName)}'",
+            out _, out object[,] rows);
+        int count = rows?.GetLength(0) ?? 0;
+        if (count != 1)
+            throw new InvalidOperationException($"Expected one recipe named '{recipeName}', found {count}.");
+
+        string id = NormalizeDbCell(rows[0, 0]);
+        if (!int.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out int receiptId) || receiptId <= 0)
+            throw new InvalidOperationException($"Invalid ReceiptID for recipe '{recipeName}'.");
+
+        string status = NormalizeDbCell(rows[0, 1]).Trim();
+        return (id, string.IsNullOrEmpty(status) ? RecipeDatabaseTreeLoader.DefaultReceiptStatus : status);
     }
 
     [ExportMethod]

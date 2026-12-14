@@ -9,12 +9,14 @@ Children:
   Value: 
    {
     "Type": 12,
-    "Dimensions": [4,3],
+    "Dimensions": [6,3],
     "Body": [
      "","en-US","zh-CN",
      "ReportComponentWidth","Width (mm)","宽度 (mm)",
      "ReportComponentHeight","Height (mm)","高度 (mm)",
-     "ReportDataSource","Data Source","数据源"
+     "ReportDataSource","Data Source","数据源",
+     "ReportSpacingBefore","Space Before (mm)","段前间距 (mm)",
+     "ReportSpacingAfter","Space After (mm)","段后间距 (mm)"
     ]
    }
 - Name: LocalizationDictionary1

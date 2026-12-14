@@ -789,3 +789,19 @@ Children:
     Type: BaseDataVariableType
     DataType: Color
     Value: "#ffffff"
+- Name: ns=4;LibraryReference
+  Type: ObjectLibraryReference
+  DataType: ObjectLibraryReferenceDataType
+  Value: 
+   {
+    "TypeId": {
+     "Id": 72,
+     "Namespace": 4
+    },
+    "Body": {
+     "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+     "objectGuid": "92dcdeae5a1bb2abdc1363f3eddbe315",
+     "objectVersion": 1,
+     "highestIgnoredVersion": 0
+    }
+   }

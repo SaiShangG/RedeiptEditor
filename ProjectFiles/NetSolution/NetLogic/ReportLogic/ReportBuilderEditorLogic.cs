@@ -75,7 +75,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
             return;
         if (ReportGenerationLogic.Current?.IsReady != true)
         {
-            Message("等待报表后台服务就绪；可在 NetLogic/ReportLogic/ReportGenerationLogic/Status 检查状态。");
+            Message("Waiting for the report service. Check NetLogic/ReportLogic/ReportGenerationLogic/Status.");
             return;
         }
         try
@@ -97,7 +97,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
             initialized = true;
             editor.Enabled = true;
             RefreshLayoutState();
-            Message("就绪。左侧添加组件，右侧配置属性/绑定，左下生成 PDF。UTC 示例：2026-11-01T00:00:00Z");
+            Message("Ready. Add components on the left, configure properties/data binding on the right, then generate PDF at the bottom left. UTC example: 2026-11-01T00:00:00Z");
             Log.Info(nameof(ReportBuilderEditorLogic), "PanelTest/ReportEditor selectors initialized.");
             monitor = new PeriodicTask(() => { UpdateFieldPreview(); RefreshPdfJobs(); RefreshLayoutState(); }, 500, LogicObject);
             monitor.Start();
@@ -122,14 +122,14 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         RefreshComponents();
         savedContent = ReportJson.ContentKey(draft);
         CaptureInputs();
-        Message("新报表草稿；尚未保存。");
+        Message("New report draft; not saved yet.");
     }
 
     [ExportMethod]
     public void OpenReport() => Run(() =>
     {
         string id = Selected("SavedReports");
-        ReportDefinition.Require(!string.IsNullOrEmpty(id), "请选择已保存的报表。");
+        ReportDefinition.Require(!string.IsNullOrEmpty(id), "Select a saved report.");
         ConfirmUnsaved(() =>
         {
             draft = Service.List().Single(d => d.ReportId.ToString("N") == id);
@@ -139,7 +139,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
             savedContent = ReportJson.ContentKey(draft);
             RefreshComponents();
             CaptureInputs();
-            Message("已打开 revision " + draft.Revision + "；点击生成后查看 PDF。");
+            Message("Opened revision " + draft.Revision + ". Click Generate PDF to view the report.");
         });
     });
 
@@ -181,7 +181,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
             RefreshReportList();
             RefreshComponents();
             CaptureInputs();
-            Message("已保存 revision " + saved.Revision + "；Runtime 节点位于 Reports/GeneratedReports。");
+            Message("Saved revision " + saved.Revision + ". Runtime nodes are under Reports/GeneratedReports.");
             continuation?.Invoke();
         });
     });
@@ -192,7 +192,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         CommitEditors();
         var region = draft.Components.Where(c => c.Region == component.Region).ToList();
         int index = region.IndexOf(component), next = index + direction;
-        ReportDefinition.Require(next >= 0 && next < region.Count, "组件已经在该区域边界。");
+        ReportDefinition.Require(next >= 0 && next < region.Count, "The component is already at the region boundary.");
         int a = draft.Components.IndexOf(component), b = draft.Components.IndexOf(region[next]);
         (draft.Components[a], draft.Components[b]) = (draft.Components[b], draft.Components[a]);
         RefreshComponents(component.InstanceId.ToString("N"));
@@ -211,7 +211,6 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         string font = Value("FieldFont");
         return new ReportFieldDefinition
         {
-            FieldKey = field.FieldKey,
             Path = field.Path,
             Mode = mode,
             Text = text,
@@ -228,10 +227,10 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
     public void AddColumn() => Run(() =>
     {
         RequireComponent();
-        ReportDefinition.Require(Service.Catalog.Resolve(component).IsTable, "请选择正文中的表格模板，再添加列。");
-        CommitEditors();
+        ReportDefinition.Require(Service.Catalog.Resolve(component).IsTable, "Select a body table template before adding columns.");
         string source = Selected("ColumnField");
-        ReportDefinition.Require(!string.IsNullOrEmpty(source), "选择实际数据库字段。");
+        ReportDefinition.Require(!string.IsNullOrEmpty(source), "Select a database field.");
+        CommitEditors(preserveColumnSource: true);
         var added = new ReportColumnDefinition { SourceField = source, Title = source };
         component.Table.Columns.Add(added);
         RefreshColumns(added.ColumnId.ToString("N"));
@@ -240,9 +239,9 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
     [ExportMethod]
     public void RemoveColumn() => Run(() =>
     {
-        ReportDefinition.Require(column != null, "选择要移除的列。");
+        ReportDefinition.Require(column != null, "Select a column to remove.");
         Guid id = column.ColumnId;
-        ShowConfirmation("移除该列？该列尚未提交的输入将被放弃。", () =>
+        ShowConfirmation("Remove this column? Its uncommitted input will be discarded.", () =>
         {
             var previous = column;
             column = null;
@@ -252,7 +251,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
             RefreshColumns();
             CaptureInputs();
             RefreshInspector();
-        }, false, "移除列");
+        }, false, "Remove Column");
     });
 
     [ExportMethod]
@@ -263,11 +262,11 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
 
     private void MoveColumn(int direction) => Run(() =>
     {
-        ReportDefinition.Require(column != null, "选择要排序的列。");
+        ReportDefinition.Require(column != null, "Select a column to reorder.");
         CommitEditors();
         var columns = component.Table.Columns;
         int index = columns.IndexOf(column), next = index + direction;
-        ReportDefinition.Require(next >= 0 && next < columns.Count, "列已经在边界。");
+        ReportDefinition.Require(next >= 0 && next < columns.Count, "The column is already at the boundary.");
         (columns[index], columns[next]) = (columns[next], columns[index]);
         RefreshColumns(column.ColumnId.ToString("N"));
     });
@@ -277,7 +276,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
 
     private void RefreshSources()
     {
-        Bind("ModelSource", new[] { ("", "请选择变量") }.Concat(Service.Catalog.ModelSources().Select(s => (s.Key, s.Path))), "");
+        Bind("ModelSource", new[] { ("", "Select a variable") }.Concat(Service.Catalog.ModelSources().Select(s => (s.Key, s.Path))), "");
         var sources = Service.Catalog.DataSources();
         var preferred = sources.FirstOrDefault(source => ReportTemplateCatalog.StableId(source) == Service.Catalog.DefaultSourceId
             && source.Tables.Any()) ?? sources.FirstOrDefault(source => source.Tables.Any()) ?? sources.First();
@@ -303,7 +302,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
             return;
         if (sourceChanged)
             ReportDefinition.Require(Service.Catalog.ResolveStore(next).Tables.Any(),
-                "所选数据源没有可用数据表。 / The selected Store has no available tables.");
+                "The selected Store has no available tables.");
         CommitEditors(true);
         Action apply = () =>
         {
@@ -328,9 +327,8 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         };
         if (component?.Table != null && (component.Table.Columns.Count > 0
             || component.Fields.Any(item => !string.IsNullOrEmpty(item.SourceField))))
-            ShowConfirmation("切换数据源或数据表将清空表格列映射，并改变数据库字段的数据来源，请核对字段映射。\n"
-                + "Switching Store or table clears table columns and changes database field sources. Check field mappings.",
-                apply, false, "切换 / Switch");
+            ShowConfirmation("Switching Store or table clears table columns and changes database field sources. Check field mappings.",
+                apply, false, "Switch");
         else
             apply();
     }
@@ -338,7 +336,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
     private void RefreshReportList()
     {
         var reports = Service.List();
-        Bind("SavedReports", new[] { ("", "请选择报表") }.Concat(reports.Select(d => (d.ReportId.ToString("N"),
+        Bind("SavedReports", new[] { ("", "Select a report") }.Concat(reports.Select(d => (d.ReportId.ToString("N"),
             d.Name + " [" + d.ReportId.ToString("N").Substring(0, 8) + "; r" + d.Revision + "]"))),
             reports.Any(d => d.ReportId == draft.ReportId) ? draft.ReportId.ToString("N") : "");
     }
@@ -349,9 +347,9 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         foreach (var region in Enum.GetValues<ReportRegion>())
         {
             var items = templates.Where(t => t.Region == region)
-                .Select(t => (t.Key, t.Name + (t.Error == null ? "" : "（配置未完成）"))).ToList();
+                .Select(t => (t.Key, t.Name + (t.Error == null ? "" : " (configuration incomplete)"))).ToList();
             if (region == ReportRegion.Sections)
-                items.Add((PageBreakKey, "分页符（内置）"));
+                items.Add((PageBreakKey, "Page Break (built-in)"));
             Bind(region + "Template", items, "");
         }
     }
@@ -359,7 +357,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
     private void RefreshComponents(string selected = "")
     {
         Guid previousInstance = component?.InstanceId ?? Guid.Empty;
-        string previousField = field?.FieldKey;
+        string previousField = field?.Path;
         string previousColumn = column?.ColumnId.ToString("N");
         component = null;
         field = null;
@@ -393,9 +391,11 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         column = null;
         SetText("ComponentWidth", component?.Width?.ToString(CultureInfo.InvariantCulture) ?? "");
         SetText("ComponentHeight", component?.Height?.ToString(CultureInfo.InvariantCulture) ?? "");
+        SetText("ComponentSpacingBefore", (component?.SpacingBefore ?? 0).ToString(CultureInfo.InvariantCulture));
+        SetText("ComponentSpacingAfter", (component?.SpacingAfter ?? 0).ToString(CultureInfo.InvariantCulture));
         var descriptors = component == null || component.Kind == ReportComponentKind.PageBreak
             ? new List<ReportFieldDescriptor>() : Service.Catalog.Resolve(component).Fields;
-        Bind("Field", descriptors.Select(f => (f.FieldKey, f.EditorName + (f.Required ? " *" : ""))), "");
+        Bind("Field", descriptors.Select(f => (f.Path, f.EditorName + (f.Required ? " *" : ""))), "");
         if (component?.Table != null)
         {
             Select("DataSource", string.IsNullOrEmpty(component.Table.SourceId)
@@ -422,13 +422,13 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
 
     private void LoadField()
     {
-        field = component?.Fields.SingleOrDefault(f => f.FieldKey == Selected("Field"));
-        fieldDescriptor = field == null ? null : Service.Catalog.Resolve(component).Fields.Single(f => f.FieldKey == field.FieldKey);
+        field = component?.Fields.SingleOrDefault(f => f.Path == Selected("Field"));
+        fieldDescriptor = field == null ? null : Service.Catalog.Resolve(component).Fields.Single(f => f.Path == field.Path);
         if (field == null)
         {
             SetText("FieldText", "");
             Bind("Mode", Enumerable.Empty<(string, string)>(), "");
-            ((Label)controls["FieldPreview"]).Text = "请先添加组件并选择字段。";
+            ((Label)controls["FieldPreview"]).Text = "Add a component and select a field.";
             return;
         }
         var selectedMode = fieldDescriptor.ParameterPath != null ? fieldDescriptor.ResolveMode(field.Mode) : field.Mode;
@@ -445,13 +445,13 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
 
     private static string ModeName(ReportValueMode mode) => mode switch
     {
-        ReportValueMode.Inherit => "模板默认",
-        ReportValueMode.StaticText => "固定文字",
-        ReportValueMode.ModelValue => "Model 当前值",
-        ReportValueMode.DatabaseScalar => "数据库最新值",
-        ReportValueMode.PageNumber => "页码",
-        ReportValueMode.PageCount => "总页数",
-        ReportValueMode.PrintDateTime => "打印时间",
+        ReportValueMode.Inherit => "Template Default",
+        ReportValueMode.StaticText => "Static Text",
+        ReportValueMode.ModelValue => "Current Model Value",
+        ReportValueMode.DatabaseScalar => "Latest Database Value",
+        ReportValueMode.PageNumber => "Page Number",
+        ReportValueMode.PageCount => "Page Count",
+        ReportValueMode.PrintDateTime => "Print Date/Time",
         _ => throw new InvalidOperationException("Unsupported field mode.")
     };
 
@@ -482,7 +482,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         }
         catch (Exception exception) when (exception is InvalidOperationException || exception is FormatException)
         {
-            preview = "待配置：" + exception.Message;
+            preview = "Configuration required: " + exception.Message;
         }
         var label = (Label)controls["FieldPreview"];
         if (label.Text != preview)
@@ -494,12 +494,12 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         string table = Selected("Table");
         var fields = string.IsNullOrEmpty(table) ? new List<string>() : Service.Catalog.Columns(Selected("DataSource"), table);
         bool timeRequired = component?.Kind == ReportComponentKind.Template && Service.Catalog.Resolve(component).IsTable;
-        Bind("TimeColumn", new[] { ("", timeRequired ? "请选择时间字段" : "不按时间排序") }.Concat(fields.Select(f => (f, f))),
+        Bind("TimeColumn", new[] { ("", timeRequired ? "Select a time field" : "No time sorting") }.Concat(fields.Select(f => (f, f))),
             fields.Contains("Timestamp") ? "Timestamp" : "");
         var missing = (component?.Fields ?? new List<ReportFieldDefinition>()).Select(item => item.SourceField)
             .Where(name => !string.IsNullOrEmpty(name) && !fields.Contains(name)).Distinct(StringComparer.Ordinal);
-        Bind("DbValueSource", new[] { ("", "请选择字段 / Select field") }.Concat(fields.Select(f => (f, f)))
-            .Concat(missing.Select(name => (name, "字段已失效 / Missing: " + name))), field?.SourceField ?? "");
+        Bind("DbValueSource", new[] { ("", "Select a field") }.Concat(fields.Select(f => (f, f)))
+            .Concat(missing.Select(name => (name, "Missing field: " + name))), field?.SourceField ?? "");
         Bind("ColumnField", fields.Select(f => (f, f)), column?.SourceField ?? "");
     }
 
@@ -538,6 +538,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         "ReportName", "SavedReports", "HeaderTemplate", "SectionsTemplate", "FooterTemplate", "Field", "Mode", "FieldText",
         "ModelSource", "ArrayIndex", "DbValueSource", "FieldFormat", "FieldUnit", "FieldFont", "FieldPreview",
         "ComponentWidth", "ComponentHeight",
+        "ComponentSpacingBefore", "ComponentSpacingAfter",
         "DataSource", "Table", "TimeColumn", "FromUtc", "ToUtc", "MaxRows", "Descending",
         "Column", "ColumnField", "ColumnTitle", "ColumnFormat", "ColumnUnit", "ColumnWidth", "ColumnVisible",
         "New", "Open", "Save", "SaveAs", "Delete", "AddHeader", "AddSections", "AddFooter",
@@ -621,7 +622,7 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
         var item = model.Children.OfType<IUAObject>().FirstOrDefault(o => ReportTemplateCatalog.Text(o.GetVariable("Key")) == key);
         if (item == null && string.IsNullOrEmpty(key))
             item = model.Children.OfType<IUAObject>().FirstOrDefault();
-        ReportDefinition.Require(item != null || string.IsNullOrEmpty(key), "保存的选择已不可用，请重新配置 " + name + "：" + key);
+        ReportDefinition.Require(item != null || string.IsNullOrEmpty(key), "The saved selection is no longer available. Reconfigure " + name + ": " + key);
         bool previousLoading = loading;
         loading = true;
         try
@@ -682,17 +683,17 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
             return null;
         ReportDefinition.Require(text.EndsWith("Z", StringComparison.OrdinalIgnoreCase)
             && DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out _),
-            "UTC 时间必须使用 ISO 格式并以 Z 结尾。");
+            "UTC time must use ISO format and end with Z.");
         return DateTimeOffset.Parse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal).ToUniversalTime();
     }
 
     private bool HasEdits() => pendingInputs.Count > 0 || ReportJson.ContentKey(draft) != savedContent;
-    private void RequireComponent() => ReportDefinition.Require(component != null, "先添加并选择组件。");
+    private void RequireComponent() => ReportDefinition.Require(component != null, "Add and select a component first.");
     private void Run(Action action)
     {
         if (busy || stopped || !initialized)
         {
-            Message("正在执行后台操作，请稍候。");
+            Message("A background operation is in progress. Please wait.");
             return;
         }
         try
@@ -733,6 +734,6 @@ public partial class ReportBuilderEditorLogic : BaseNetLogic
     private void Error(Exception exception)
     {
         Log.Error(nameof(ReportBuilderEditorLogic), exception.ToString());
-        Message("错误：" + exception.Message);
+        Message("Error: " + exception.Message);
     }
 }

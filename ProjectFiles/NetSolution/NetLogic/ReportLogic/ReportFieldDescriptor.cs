@@ -6,7 +6,6 @@ namespace ReportBuilderRuntime
 {
     public sealed class ReportFieldDescriptor
     {
-        public string FieldKey { get; set; }
         public string Path { get; set; }
         public string ParameterPath { get; set; }
         public string EditorName { get; set; }
@@ -22,8 +21,13 @@ namespace ReportBuilderRuntime
 
         public ReportFieldDefinition CreateDefinition() => new ReportFieldDefinition
         {
-            FieldKey = FieldKey, Path = Path, Text = Text, Mode = Mode, SourceKey = SourceKey,
-            ArrayIndex = ArrayIndex, Format = Format, Unit = Unit
+            Path = Path,
+            Text = Text,
+            Mode = Mode,
+            SourceKey = SourceKey,
+            ArrayIndex = ArrayIndex,
+            Format = Format,
+            Unit = Unit
         };
 
         public ReportValueMode ResolveMode(ReportValueMode configured)

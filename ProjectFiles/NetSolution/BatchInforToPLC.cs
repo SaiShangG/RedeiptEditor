@@ -12,6 +12,7 @@ using System.Globalization;
 using System.Text.Json;
 using FTOptix.Report;
 using FTOptix.OPCUAClient;
+using FTOptix.EventLogger;
 #endregion
 
 /// <summary>
@@ -75,6 +76,7 @@ public class BatchInforToPLC : BaseNetLogic
 
     private RecipeDatabaseTreeLoader.ReceiptNode _flowReceipt;
     private string _flowRecipeName;
+    private BatchProcessDataLog.BatchContext _batchProcessContext;
     private int _flowOpCount;
     private int _flowCurrentOpIndex;
     private bool _flowActive;
@@ -104,6 +106,8 @@ public class BatchInforToPLC : BaseNetLogic
 
     public override void Stop()
     {
+        BatchProcessDataLog.DownloadedOperation = null;
+        _batchProcessContext = null;
         _evtDoneTimer?.Dispose();
         _evtDoneTimer = null;
         _cmdStartTask?.Dispose();
@@ -395,6 +399,7 @@ public class BatchInforToPLC : BaseNetLogic
         int recipeId = recipeNode?.ReceiptID ?? batchId;
         int noOfOperations = recipeNode?.Operations?.Count ?? 0;
 
+        BatchProcessDataLog.DownloadedOperation = null;
         WriteDownloadInt32(_plcBatchId, batchId, "Batch.BatchID");
         WriteDownloadInt32(_plcBatchStatus, PlcBatchStatusReady, "Batch.BatchStatus");
         WriteDownloadBoolean(_plcEvtBatchDone, false, "Batch.EvtBatchDone");
@@ -411,7 +416,8 @@ public class BatchInforToPLC : BaseNetLogic
         var firstOperation = recipeNode?.Operations != null && recipeNode.Operations.Count > 0
             ? recipeNode.Operations[0]
             : null;
-        var phaseWrite = WriteOperationPhases(firstOperation);
+        _batchProcessContext = new BatchProcessDataLog.BatchContext(batchId, batchName, recipeId, recipeName);
+        var phaseWrite = WriteOperationPhases(firstOperation, 0);
 
         SaveDownloadedBatchToPlcModel(batchName, recipeName, comments, batchId, PlcBatchStatusReady, recipeId, noOfOperations);
         SaveDownloadedDefaultOperationToModel(defaultOperationName);
@@ -540,13 +546,14 @@ public class BatchInforToPLC : BaseNetLogic
         string opName = op?.Name ?? "";
         int noOfPhases = op?.Phases?.Count ?? 0;
         BeginDownloadTagLog();
+        BatchProcessDataLog.DownloadedOperation = null;
 
         // 先写 Operation 头信息
         WriteDownloadInt32(_plcOp1Id, opId, "Operation.ID");
         WriteDownloadString(_plcOp1Name, opName, "Operation.Name");
         WriteDownloadInt32(_plcOp1NoOfPhases, noOfPhases, "Operation.NoOfPhases");
 
-        var phaseWrite = WriteOperationPhases(op);
+        var phaseWrite = WriteOperationPhases(op, _flowCurrentOpIndex);
         FlushDownloadTagLog($"Operation download, OpIndex={_flowCurrentOpIndex}");
         _flowPhaseWriteSummary = phaseWrite.Summary;
         Log.Info(LogCategory, $"FlowDownload：Recipe='{_flowRecipeName}', OpIndex={_flowCurrentOpIndex}, OP1.ID={opId}, OP1.Name='{opName}', OP1.NoOfPhases={noOfPhases}, {_flowPhaseWriteSummary}.");
@@ -558,12 +565,15 @@ public class BatchInforToPLC : BaseNetLogic
         return true;
     }
 
-    private (int LoadedPhases, int NoOfPhases, int TotalWritten, string Summary) WriteOperationPhases(RecipeDatabaseTreeLoader.OperationNode operation)
+    private (int LoadedPhases, int NoOfPhases, int TotalWritten, string Summary) WriteOperationPhases(
+        RecipeDatabaseTreeLoader.OperationNode operation, int operationIndex)
     {
+        var batchContext = _batchProcessContext;
         int noOfPhases = operation?.Phases?.Count ?? 0;
         int totalWritten = 0;
         int loadedPhases = 0;
         var loader = RecipeDatabaseTreeLoader.Instance;
+        var phases = new BatchProcessDataLog.PhaseSnapshot[noOfPhases];
 
         for (int i = 0; i < noOfPhases; i++)
         {
@@ -590,8 +600,13 @@ public class BatchInforToPLC : BaseNetLogic
                 _downloadedTagValues.Add($"Phases[{i}].Name=" + FormatDownloadLogValue(phaseName));
                 totalWritten++;
             }
+            phases[i] = new BatchProcessDataLog.PhaseSnapshot(phaseName, resolvedCols);
             loadedPhases++;
         }
+
+        if (batchContext != null && loadedPhases > 0)
+            BatchProcessDataLog.DownloadedOperation = new BatchProcessDataLog.OperationSnapshot(
+                batchContext, operationIndex, operation.Name, phases);
 
         return (loadedPhases, noOfPhases, totalWritten, BuildPhaseWriteSummary(loadedPhases, noOfPhases, totalWritten));
     }
@@ -1053,6 +1068,8 @@ public class BatchInforToPLC : BaseNetLogic
 
     private void BeginBatchCleanup(bool aborted)
     {
+        BatchProcessDataLog.DownloadedOperation = null;
+        _batchProcessContext = null;
         _batchCleanupPending = true;
         _abortCleanupPending = aborted;
         _abortCommandSent = false;

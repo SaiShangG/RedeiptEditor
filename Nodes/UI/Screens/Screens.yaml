@@ -266,3 +266,19 @@ Children:
       DataType: SortOrderEnum
       Value: 1
 - File: UsersManager/UsersManager.yaml
+- Name: ns=4;LibraryReference
+  Type: ObjectLibraryReference
+  DataType: ObjectLibraryReferenceDataType
+  Value: 
+   {
+    "TypeId": {
+     "Id": 72,
+     "Namespace": 4
+    },
+    "Body": {
+     "libraryGuid": "d4c7b9a181bf04efa8d9587c8972714b",
+     "objectGuid": "0d56753b88c1bc601daddcf3e9f7d739",
+     "objectVersion": 1,
+     "highestIgnoredVersion": 0
+    }
+   }

@@ -92,8 +92,7 @@ namespace ReportBuilderRuntime
                     {
                         info.Fields = ReadFields(type);
                         info.Contract = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
-                            StableId(type) + "|" + table + "|" + string.Join("|", info.Fields.OrderBy(f => f.FieldKey)
-                                .Select(f => f.FieldKey + ":" + f.Path)))));
+                            StableId(type) + "|" + table + "|" + string.Join("|", info.Fields.Select(f => f.Path).OrderBy(path => path, StringComparer.Ordinal)))));
                     }
                     catch (InvalidOperationException exception)
                     {
@@ -111,9 +110,10 @@ namespace ReportBuilderRuntime
             var template = Templates().SingleOrDefault(t => t.Key == component.TemplateKey && t.Region == component.Region)
                 ?? throw new InvalidOperationException("The saved template no longer exists: " + component.TemplateName);
             ReportDefinition.Require(template.Error == null, template.Error);
-            ReportDefinition.Require(template.Contract == component.Contract, "The template fields changed. Re-add or migrate: " + template.Name);
-            ReportDefinition.Require(template.Fields.Select(f => f.FieldKey).OrderBy(k => k).SequenceEqual(
-                component.Fields.Select(f => f.FieldKey).OrderBy(k => k)), "The component fields do not match the template.");
+            ReportDefinition.Require(template.Fields.Select(f => f.Path).OrderBy(path => path, StringComparer.Ordinal).SequenceEqual(
+                component.Fields.Select(f => f.Path).OrderBy(path => path, StringComparer.Ordinal)),
+                "Template field paths changed; re-add the component: " + template.Name);
+            component.Contract = template.Contract;
             return template;
         }
 
@@ -122,23 +122,20 @@ namespace ReportBuilderRuntime
             var labels = Labels(type).ToList();
             var result = labels.Select(item =>
             {
-                string key = Convert.ToString(RawValue(item.Label.GetVariable("FieldKey")), CultureInfo.InvariantCulture);
-                ReportDefinition.Require(!string.IsNullOrWhiteSpace(key) && key != "0", "Invalid graphic Label FieldKey: " + item.Path);
                 string system = Convert.ToString(RawValue(item.Label.GetVariable("SystemValue")), CultureInfo.InvariantCulture);
                 ReportValueMode mode = ReportValueMode.Inherit;
                 if (!string.IsNullOrEmpty(system))
                     ReportDefinition.Require(Enum.TryParse(system, false, out mode) && Enum.IsDefined(mode), "Invalid SystemValue: " + item.Path);
-                return new ReportFieldDescriptor { FieldKey = key, Path = item.Path, EditorName = item.Path, Text = Text(item.Label.TextVariable), Mode = mode };
+                return new ReportFieldDescriptor { Path = item.Path, EditorName = item.Path, Text = Text(item.Label.TextVariable), Mode = mode };
             }).ToList();
-            ReportDefinition.Require(result.Select(f => f.FieldKey).Distinct().Count() == result.Count, "Duplicate graphic Label FieldKey.");
-            var parameterKeys = new HashSet<string>(StringComparer.Ordinal);
             foreach (var parameter in type.Children.OfType<IUAVariable>().Where(v =>
                 v.GetVariable("StaticText") != null || v.GetVariable("OutputText") != null))
             {
-                string key = StringProperty(parameter, "FieldKey");
-                ReportDefinition.Require(key != "0" && parameterKeys.Add(key), parameter.BrowseName + ": FieldKey must be unique and not 0.");
-                var target = result.SingleOrDefault(f => f.FieldKey == key)
-                    ?? throw new InvalidOperationException(parameter.BrowseName + ": FieldKey does not match a graphic Label.");
+                var output = parameter.GetVariable("OutputText");
+                var targets = labels.Where(item => LinkedOutput(item.Label)?.NodeId == output?.NodeId && output != null).ToList();
+                ReportDefinition.Require(targets.Count == 1,
+                    parameter.BrowseName + ": Exactly one Label must link to this parameter's OutputText.");
+                var target = result.Single(item => item.Path == targets[0].Path);
                 string editorName = StringProperty(parameter, "EditorName");
                 ReportDefinition.Require(editorName != "0", parameter.BrowseName + ": EditorName must describe the field.");
                 var allowed = ReportFieldDescriptor.ParseAllowedModes(StringProperty(parameter, "AllowedModes"));
@@ -167,7 +164,6 @@ namespace ReportBuilderRuntime
                     parameter.BrowseName + ": Required must contain a Boolean.");
                 result[result.IndexOf(target)] = new ReportFieldDescriptor
                 {
-                    FieldKey = key,
                     Path = target.Path,
                     ParameterPath = NodePath.EscapeNodePathBrowseName(parameter.BrowseName),
                     EditorName = editorName,
@@ -182,6 +178,24 @@ namespace ReportBuilderRuntime
                 };
             }
             return result;
+        }
+
+        private static IUAVariable LinkedOutput(ReportLabel label)
+        {
+            string path = Convert.ToString(RawValue(label.TextVariable.GetVariable("DynamicLink")), CultureInfo.InvariantCulture);
+            if (string.IsNullOrEmpty(path))
+                return null;
+            if (path.EndsWith("@Value", StringComparison.Ordinal))
+                path = path.Substring(0, path.Length - "@Value".Length);
+            IUANode origin = label.TextVariable;
+            while (path.StartsWith("../", StringComparison.Ordinal))
+            {
+                origin = origin.Owner;
+                if (origin == null)
+                    return null;
+                path = path.Substring(3);
+            }
+            return origin.GetVariable(path);
         }
 
         private static string StringProperty(IUANode parent, string name, bool allowEmpty = false)
@@ -246,7 +260,7 @@ namespace ReportBuilderRuntime
         {
             string key = string.IsNullOrEmpty(sourceId) ? DefaultSourceId : sourceId;
             return DataSources().SingleOrDefault(source => StableId(source) == key)
-                ?? throw new InvalidOperationException("所选数据库不存在或未在 DataSources 中开放。 / Store missing or not allowed by DataSources: " + key);
+                ?? throw new InvalidOperationException("Store missing or not allowed by DataSources: " + key);
         }
 
         public Table ResolveTable(string sourceId, string name) => ResolveStore(sourceId).Tables.Get<Table>(NodePath.EscapeNodePathBrowseName(name))

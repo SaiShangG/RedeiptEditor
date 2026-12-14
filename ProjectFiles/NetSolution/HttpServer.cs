@@ -21,6 +21,7 @@ using FTOptix.WebUI;
 using FTOptix.ODBCStore;
 using FTOptix.Report;
 using FTOptix.OPCUAClient;
+using FTOptix.EventLogger;
 #endregion
 
 public class HttpServer : BaseNetLogic

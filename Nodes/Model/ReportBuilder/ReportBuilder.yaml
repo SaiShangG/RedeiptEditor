@@ -13,7 +13,120 @@ Children:
     Type: BaseDataVariableType
     DataType: Int32
     Value: 56
-- Name: Variable1
-  Type: BaseDataVariableType
-  DataType: String
-  Value: "0"
+- Name: TagInfo1
+  Type: BaseObjectType
+  Children:
+  - Name: Header
+    Type: BaseObjectType
+    Children:
+    - Name: Header
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["Tag Name","Tag Description","Tag Unit"]
+  - Name: Content
+    Type: BaseObjectType
+    Children:
+    - Name: Value1
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value2
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value3
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value4
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+- Name: TagInfo2
+  Type: BaseObjectType
+  Children:
+  - Name: Header
+    Type: BaseObjectType
+    Children:
+    - Name: Header
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["Tag Name","Tag Description","Tag Unit"]
+  - Name: Content
+    Type: BaseObjectType
+    Children:
+    - Name: Value1
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value2
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value3
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value4
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+- Name: TagInfo3
+  Type: BaseObjectType
+  Children:
+  - Name: Header
+    Type: BaseObjectType
+    Children:
+    - Name: Header
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["Tag Name","Tag Description","Tag Unit"]
+  - Name: Content
+    Type: BaseObjectType
+    Children:
+    - Name: Value1
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value2
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value3
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]
+    - Name: Value4
+      Type: BaseDataVariableType
+      DataType: String
+      ValueRank: OneDimension
+      ArrayDimensions: [3]
+      Value: ["A101","Feed Conductivity","mS/cm"]

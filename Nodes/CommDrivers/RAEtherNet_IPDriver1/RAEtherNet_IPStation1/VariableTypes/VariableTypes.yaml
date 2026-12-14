@@ -32,6 +32,7 @@ Children:
       DataType: String
       Value: "NoOfOperations"
   - Name: RunningOperation
+    Id: g=e1eb2d4e897e698b60c701c40eca6869
     Type: UDT_Operation
     DataType: UDT_Operation
     Children:
@@ -60,10 +61,12 @@ Children:
         DataType: String
         Value: "NoOfPhases"
     - Name: RunningPhase
+      Id: g=3f3a916b98ec57de0aa8b41d0223722c
       Type: UDT_Phase
       DataType: UDT_Phase
       Children:
       - Name: PP
+        Id: g=fc27b777a9a9094fcd88e9bbfb4e3960
         Type: UDT_PhaseParameters
         DataType: UDT_PhaseParameters
         Children:
@@ -128,6 +131,7 @@ Children:
             DataType: String
             Value: "ControllerSetPointValue"
       - Name: EC
+        Id: g=63e4260330c006f66d33388559cef802
         Type: UDT_EndConditions
         DataType: UDT_EndConditions
         Children:
@@ -378,10 +382,12 @@ Children:
       DataType: String
       Value: "NoOfPhases"
   - Name: RunningPhase
+    Id: g=3eb2c1578499961f9e900a3518a09390
     Type: UDT_Phase
     DataType: UDT_Phase
     Children:
     - Name: PP
+      Id: g=ab5a67f65f157338e23dbd65cf03aae6
       Type: UDT_PhaseParameters
       DataType: UDT_PhaseParameters
       Children:
@@ -446,6 +452,7 @@ Children:
           DataType: String
           Value: "ControllerSetPointValue"
     - Name: EC
+      Id: g=4612a5c9674b59a9acb698dd47a4fc68
       Type: UDT_EndConditions
       DataType: UDT_EndConditions
       Children:
@@ -918,6 +925,7 @@ Children:
       DataType: String
       Value: "StepNLastScan"
   - Name: StepTimer
+    Id: g=6157e8ae6226ef3a5f8beeafc97bc9fd
     Type: TIMER
     DataType: TIMER
     Children:
@@ -968,6 +976,7 @@ Children:
   ValueRank: Any
   Children:
   - Name: Decode
+    Id: g=107d9f3e2522824d035b07c7ce988bcc
     Type: StepDecode
     DataType: StepDecode
     Children:
@@ -1132,6 +1141,7 @@ Children:
         DataType: String
         Value: "StepNLastScan"
     - Name: StepTimer
+      Id: g=c639487e4f473dc249b0e6fa9a9c76b9
       Type: TIMER
       DataType: TIMER
       Children:
@@ -1176,6 +1186,7 @@ Children:
           DataType: String
           Value: "DN"
   - Name: Steps
+    Id: g=be0ec1a31e6b2d5963e86fd2c764acb3
     Type: UDT_SeqSteps
     DataType: UDT_SeqSteps
     Children:
@@ -1410,6 +1421,7 @@ Children:
   ValueRank: Any
   Children:
   - Name: PP
+    Id: g=5677662b7e00e93d80416c9ca216693c
     Type: UDT_PhaseParameters
     DataType: UDT_PhaseParameters
     Children:
@@ -1474,6 +1486,7 @@ Children:
         DataType: String
         Value: "ControllerSetPointValue"
   - Name: EC
+    Id: g=abf5f059d9787f4a1bc63f583ffc8169
     Type: UDT_EndConditions
     DataType: UDT_EndConditions
     Children:

@@ -41,7 +41,7 @@ for row, values in enumerate(rows):
         name = text or "Empty"
         expected.append((name + "Cell", name, text, column * 23.0, 6.5 + row * 7.5, 23.0, 7.5))
 
-keys = set()
+paths = set()
 for cell_name, identity, text, x, y, width, height in expected:
     cell = props[cell_name]
     assert cell["Type"] == "ReportRectangle"
@@ -83,11 +83,10 @@ for cell_name, identity, text, x, y, width, height in expected:
     assert label_props["HorizontalAlignment"]["Value"] == 3
     assert label_props["VerticalAlignment"]["Value"] == 3
     assert label_props["WordWrap"].get("Value", False) is False
-    key = label_props["FieldKey"]["Value"]
-    assert key == str(uuid5(NAMESPACE_URL, identity_prefix + identity))
-    assert key not in keys
-    keys.add(key)
+    path = f"{cell_name}/{label['Name']}"
+    assert path not in paths
+    paths.add(path)
 
 assert children(sections)["SectionTemplate1"]["Id"] == "g=9e9c92627a76357936670fff321cb385"
 assert children(sections)["ProcessDataTable"]["Id"] == "g=3fa5ce59a934451385a87a18c1e4a25f"
-print("PASS: FlowPathSection has 15 rectangle/label cells, the reference layout and styles, and unique stable field keys.")
+print("PASS: FlowPathSection has 15 rectangle/label cells, the reference layout and styles, and unique Label paths; no manual field keys required.")
