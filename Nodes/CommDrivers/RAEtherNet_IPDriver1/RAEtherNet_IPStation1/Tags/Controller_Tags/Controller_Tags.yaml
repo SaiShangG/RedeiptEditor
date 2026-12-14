@@ -616,7 +616,7 @@ Children:
         Value: "OP.Oper.@Description"
 - Name: Phases
   Id: g=66b9d1da9630c73024dfd35d49ab999f
-  Type: UDT_Phase
+  Type: RAEtherNetIPTagStructure
   DataType: UDT_Phase
   ValueRank: OneDimension
   ArrayDimensions: [20]
