@@ -175,6 +175,24 @@
 
 M1 是集成骨架而非提前宣布所有入口可用；优先打通 M1↔M2，再接 M3–M5。主页面上的 Batch Editor、Control Dashboard 及其仪表板是后续独立模块；登录/退出和原五套配方列入最终并存回归。按模块记录“已复用/本次新增/自动设计时通过/待隔离 Runtime/未完成”；业务数据写入及设备动作不作为默认自动测试。
 
+### M1 主页面 · 第 4 步隔离装入（2026-12-09，静态通过，Studio 验收未通过）
+
+- 基线：第 15 批目标 `dae4444`、源文档 `8dcef62`。仅在目标隔离副本的 `RecipeEditorPanels` 挂入原版 `RecipeOverviewPanel`；没有替换首页、添加占位页、启动 Runtime 或写入目标 `main`。
+- 静态：整页 555 个节点条目，按模块 URI 和工程根映射；从工程根可达，复用 Header、ButtonWithIcon。六个图标与源逐字节相同。`ReceiptDB` 查询为 `SELECT * FROM Receipts`；六列显示绑定均有对应字段。创建日期沿用源显示 `CreatedDateTime`、排序 `CreatedDate`，表中无后者，未宣称排序可用。
+- 导航：8 个原事件均通过 `{PanelLoader2}` 调用 `ChangePanel`。Editor→RecipeEditorPanel、Discarded Recipe→DiscardedPanel、Audit Trail→AuditPanel、UI Configurator→UIConfigurator、Batch Report→BatchConfigurator、Batch Editor→BatchEditor、Control Dashboard→UnitMainDashboard、Exit→LoginPanel，八个目标页在对应路径均未挂入。目标已有 `PanelTest` 不等于已有 `BatchConfigurator`。
+- 原生 A/B：Studio 1.8.0.555 带首页副本日志止于 Opening project；300 秒超时，包装器退出 1，无导出产物。相同提交、相同参数、不含首页的干净对照副本于 17:47:34 原生日志确认成功导出，有产物，随后正常关闭；对照包装脚本仍在等待，已停止，未取得其终态码。不能据此锁定某个按钮或别名为超时原因。目标工作区仍干净。下一步建议仅在诊断副本分离导航与内容，定位后以未删减首页复验；未经确认不执行。
+
+### M1 主页面 · 第 5 步列表与导航对照（2026-12-09，仅诊断副本）
+
+用户确认配方首页列表是 `RecipeOverviewPanel`；其中显示六列的是 `DataGrid1`，不是编辑页 `RecipeEditorPanel`。基于目标 `dae4444` 和第 4 步同一份已映射首页，保持原页面 ID、资源与挂载位置不变，串行运行 Studio 1.8.0.555：
+
+| 副本 | 唯一主动移除的子树 | 原生结果 |
+|---|---|---|
+| A：六列表格保留 | 八个点击事件处理器（387 个节点条目保留） | 17:58:14 原生日志确认导出成功，有产物，17:58:22 Studio 关闭；仍在等待的包装脚本已停止，未取得其终态码。 |
+| B：八个点击事件保留 | 一个 `DataGrid1`（474 个节点条目保留） | 日志止于 Opening project；300 秒超时、退出 1，无产物。 |
+
+与第 4 步完整页超时、干净对照成功结合：导航事件保留时可在没有列表的条件下复现，六列表格在没有这些事件时可加载。尚未证明是哪一个按钮、加载器别名或目标路径导致；不代表列表运行时查询、排序或切页通过。未向 `main` 安装删减页面；目标仍干净，未启动 Runtime、部署或连接 PLC。下一步建议经确认后仅在副本改变 `NewPanel` 目标引用这一因素，保留其余事件、别名和列表做对照。
+
 ## 后续记录模板
 
 自 2026-12-09 15:24 起按风险验证：普通批次做静态比对与适用的离线构建；新增自定义类型、调整命名空间或合并整页时加做隔离副本的 Studio 打开、关闭及加载日志检查；阶段性交付前再完整导出。各批记录风险依据、实际检查及未验证项。此规则不追溯更改前 14 批的验收结果，也不授权启动 Runtime 或连接 PLC。
